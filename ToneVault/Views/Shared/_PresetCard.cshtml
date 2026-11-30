@@ -1,0 +1,63 @@
+@model Preset
+@{
+    var album = Model.Album;
+    var controller = Model.Source == PresetSource.AlbumTone ? "AlbumTones" : "Library";
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var favoriteLabel = Model.IsFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos";
+    var artworkAlt = string.IsNullOrWhiteSpace(Model.DisplayAlbumTitle)
+        ? $"Ilustração original do preset {Model.Name}, de {Model.DisplayArtist}"
+        : $"Ilustração original do álbum {Model.DisplayAlbumTitle}, de {Model.DisplayArtist}";
+}
+
+<article class="tone-card @(Model.Source == PresetSource.UserPreset ? "tone-card--personal" : null)">
+    <div class="tone-card__art">
+        <a class="tone-card__art-link"
+           asp-controller="@controller" asp-action="Details" asp-route-id="@Model.Id"
+           tabindex="-1" aria-hidden="true">
+            <img src="@Model.ArtworkUrl"
+                 alt="@artworkAlt"
+                 loading="lazy" width="800" height="800" />
+        </a>
+        <span class="chip chip--@Model.CategoryClass">@Model.Category.ToDisplayName()</span>
+        <form method="post" asp-controller="Favorites" asp-action="Toggle" class="tone-card__fav">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+            <button class="favorite-btn @(Model.IsFavorite ? "is-active" : null)"
+                    type="submit"
+                    aria-pressed="@Model.IsFavorite.ToString().ToLowerInvariant()"
+                    aria-label="@favoriteLabel · @Model.Name"
+                    title="@favoriteLabel">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
+            </button>
+        </form>
+    </div>
+
+    <div class="tone-card__body">
+        <a class="tone-card__title-link"
+           asp-controller="@controller" asp-action="Details" asp-route-id="@Model.Id">
+            <h3 class="tone-card__title">@Model.Name</h3>
+        </a>
+        <p class="tone-card__artist">@Model.DisplayArtist</p>
+        <p class="tone-card__album">
+            <svg class="card-note icon" aria-hidden="true"><use href="#i-note" /></svg>
+            <span class="card-source">@Model.Source.ToDisplayName()</span>
+            @if (!string.IsNullOrWhiteSpace(Model.DisplayAlbumTitle))
+            {
+                <span class="dot card-source">·</span>
+                <span>@Model.DisplayAlbumTitle</span>
+            }
+            @if (album is not null)
+            {
+                <span class="dot">·</span>
+                <span>@album.ReleaseYear</span>
+            }
+        </p>
+
+        <div class="tone-card__meta">
+            <span class="tone-card__amp">@Model.Amplifier</span>
+            <span class="mono">
+                @Model.Effects.Count @(Model.Effects.Count == 1 ? "efeito" : "efeitos")
+            </span>
+        </div>
+    </div>
+</article>

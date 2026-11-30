@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+/dist/
+
+# Local SDK installed for this workspace
+.dotnet/
+/.agents/
+/.freebuff/
+/dotnet-install.sh
+/releases.json
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / user settings
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Tooling
+.config/dotnet-tools.json.bak

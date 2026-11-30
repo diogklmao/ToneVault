@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">Nevermind — ilustração original ToneVault</title>
+  <defs>
+    <radialGradient id="bg" cx="52%" cy="34%" r="82%">
+      <stop offset="0" stop-color="#195e72"/>
+      <stop offset=".4" stop-color="#0d3747"/>
+      <stop offset=".72" stop-color="#071b25"/>
+      <stop offset="1" stop-color="#03080d"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="36%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#fff0c7"/>
+      <stop offset=".55" stop-color="#e0a253"/>
+      <stop offset="1" stop-color="#8c5c24"/>
+    </radialGradient>
+    <linearGradient id="ripple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fd7d0" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#baf3ec" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8fd7d0" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#ripple)">
+    <ellipse cx="430" cy="300" rx="248" ry="70" stroke-width="2.5"/>
+    <ellipse cx="430" cy="300" rx="316" ry="96" stroke-width="2" opacity=".78"/>
+    <ellipse cx="430" cy="300" rx="392" ry="130" stroke-width="1.6" opacity=".58"/>
+    <ellipse cx="430" cy="300" rx="468" ry="172" stroke-width="1.2" opacity=".4"/>
+    <ellipse cx="430" cy="300" rx="552" ry="222" stroke-width="1" opacity=".24"/>
+  </g>
+  <circle cx="430" cy="300" r="66" fill="url(#orb)"/>
+  <circle cx="430" cy="300" r="86" fill="none" stroke="#f4e3b8" stroke-opacity=".2"/>
+  <g stroke="#9fe4dc" stroke-opacity=".16" stroke-width="1.2">
+    <path d="M84 590c120-42 232-38 336 12s246 54 330 8"/>
+    <path d="M42 648c132-48 254-44 368 12s264 58 372 6"/>
+    <path d="M0 706c144-52 276-46 400 14s278 54 400 2"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".22"/>
+</svg>

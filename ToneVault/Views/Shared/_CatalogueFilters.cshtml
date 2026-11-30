@@ -1,0 +1,107 @@
+@model PresetListViewModel
+@{
+    var showFavoritesFilter = ViewData["ShowFavoritesFilter"] as bool? ?? true;
+    var favoritesRoute = Model.FavoritesOnly ? "true" : null;
+    var sortValue = Model.Sort.ToString();
+}
+
+<form class="catalogue-toolbar" method="get" asp-action="Index" role="search">
+    @if (Model.SelectedCategory is not null)
+    {
+        <input type="hidden" name="category" value="@Model.SelectedCategory" />
+    }
+
+    <label class="search-box" for="preset-search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+        <span class="sr-only">Pesquisar presets</span>
+        <input id="preset-search"
+               type="search"
+               name="search"
+               value="@Model.Search"
+               placeholder="Pesquisar por nome, artista, álbum ou música"
+               autocomplete="off" />
+    </label>
+
+    <details class="filter-options" open data-active="@(Model.HasFilters ? "true" : "false")">
+        <summary>Filtros e ordenação <svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+        <div class="filter-fields">
+    <label class="filter-select">
+        <span class="sr-only">Artista</span>
+        <select name="artist" aria-label="Filtrar por artista">
+            <option value="">Todos os artistas</option>
+            @foreach (var artist in Model.Artists)
+            {
+                <option value="@artist" selected="@(Model.SelectedArtist == artist)">@artist</option>
+            }
+        </select>
+    </label>
+
+    <label class="filter-select">
+        <span class="sr-only">Álbum</span>
+        <select name="album" aria-label="Filtrar por álbum">
+            <option value="">Todos os álbuns</option>
+            @foreach (var album in Model.Albums)
+            {
+                <option value="@album" selected="@(Model.SelectedAlbum == album)">@album</option>
+            }
+        </select>
+    </label>
+
+    @if (showFavoritesFilter)
+    {
+        <label class="filter-check">
+            <input type="checkbox" name="favoritesOnly" value="true" checked="@Model.FavoritesOnly" />
+            <span>Apenas favoritos</span>
+        </label>
+    }
+
+    <label class="filter-select filter-select--sort">
+        <span class="sr-only">Ordenar</span>
+        <select name="sort" aria-label="Ordenar presets">
+            @foreach (var option in Model.SortOptions)
+            {
+                <option value="@option.Value" selected="@(option.Value == sortValue)">@option.Label</option>
+            }
+        </select>
+    </label>
+
+        </div>
+    </details>
+    <button class="btn btn--ghost btn--small" type="submit">Aplicar</button>
+
+    @if (Model.HasFilters)
+    {
+        <a class="text-link catalogue-toolbar__clear" asp-action="Index">Limpar filtros</a>
+    }
+</form>
+
+<nav class="filter-bar" aria-label="Filtrar por categoria">
+    <a class="filter @(Model.SelectedCategory is null ? "is-active" : null)"
+       asp-action="Index"
+       asp-route-search="@Model.Search"
+       asp-route-artist="@Model.SelectedArtist"
+       asp-route-album="@Model.SelectedAlbum"
+       asp-route-favoritesOnly="@favoritesRoute"
+       asp-route-sort="@sortValue"
+       aria-current="@(Model.SelectedCategory is null ? "page" : null)">
+        Todos <span>@Model.TotalCount</span>
+    </a>
+    @foreach (var item in Model.CategoryCounts)
+    {
+        <a class="filter @(Model.SelectedCategory == item.Category ? "is-active" : null)"
+           asp-action="Index"
+           asp-route-category="@item.Category"
+           asp-route-search="@Model.Search"
+           asp-route-artist="@Model.SelectedArtist"
+           asp-route-album="@Model.SelectedAlbum"
+           asp-route-favoritesOnly="@favoritesRoute"
+           asp-route-sort="@sortValue"
+           aria-current="@(Model.SelectedCategory == item.Category ? "page" : null)">
+            @item.Category.ToDisplayName() <span>@item.Count</span>
+        </a>
+    }
+</nav>
+
+<p class="results-meta" aria-live="polite">
+    @Model.ResultCount de @Model.TotalCount @(Model.TotalCount == 1 ? "preset" : "presets")
+</p>

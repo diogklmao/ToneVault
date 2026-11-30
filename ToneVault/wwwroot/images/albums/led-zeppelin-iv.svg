@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">Led Zeppelin IV — ilustração original ToneVault</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d3b1d"/>
+      <stop offset=".45" stop-color="#2a1b0f"/>
+      <stop offset="1" stop-color="#0c0806"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f7d79b"/>
+      <stop offset=".55" stop-color="#d7a35c"/>
+      <stop offset="1" stop-color="#9b622d" stop-opacity=".1"/>
+    </radialGradient>
+    <linearGradient id="stalks" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8b57a" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#6b4a25" stop-opacity=".15"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="582" cy="238" r="116" fill="url(#sun)" opacity=".78"/>
+  <g stroke="url(#stalks)" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M104 800C128 650 142 520 120 362M120 362c-34-32-34-70-20-96M120 362c38-18 54-48 58-84M120 362c-10-50 8-84 34-104"/>
+    <path d="M196 800c26-166 38-316 12-496M208 304c-30-30-30-64-18-88M208 304c32-20 46-50 52-82M208 304c-8-44 10-74 32-92"/>
+    <path d="M290 800c20-188 32-352-4-564M286 236c-28-28-26-58-14-80M286 236c30-18 44-48 48-78M286 236c-4-36 12-62 30-78"/>
+    <path d="M382 800c18-152 26-288-8-462M374 338c-24-24-22-52-12-72M374 338c26-16 38-42 42-70M374 338c-2-30 12-52 26-66"/>
+    <path d="M470 800c16-134 22-254-8-410M462 390c-22-22-20-46-10-64M462 390c24-14 34-38 38-62M462 390c-2-26 10-46 22-58"/>
+    <path d="M556 800c14-118 18-224-8-360M548 440c-20-20-18-40-8-56M548 440c20-12 30-34 34-54M548 440c-2-22 8-40 20-50"/>
+    <path d="M640 800c12-102 14-194-8-312M632 488c-18-18-16-34-6-48M632 488c18-10 26-30 30-48M632 488c-2-18 6-34 16-42"/>
+    <path d="M720 800c10-86 10-164-8-264M712 536c-14-16-12-30-4-42M712 536c16-8 22-26 26-42M712 536c-2-16 4-28 14-36"/>
+  </g>
+  <g stroke="#e0a253" stroke-opacity=".2" fill="none">
+    <path d="M0 580c160-36 276-26 400 16s256 36 400-6"/>
+    <path d="M0 620c180-40 296-28 420 14s230 38 380-4"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".23"/>
+</svg>

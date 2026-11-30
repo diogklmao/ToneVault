@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ToneVault/ToneVault.csproj" />
+  <Project Path="ToneVault.Desktop/ToneVault.Desktop.csproj" />
+</Solution>

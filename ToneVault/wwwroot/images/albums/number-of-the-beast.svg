@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">The Number of the Beast — ilustração original ToneVault</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="80%">
+      <stop offset="0" stop-color="#461512"/>
+      <stop offset=".5" stop-color="#1b0808"/>
+      <stop offset="1" stop-color="#060303"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e0a253" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#e0a253" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5bd7d"/>
+      <stop offset=".5" stop-color="#8a3d25"/>
+      <stop offset="1" stop-color="#e0a253"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="392" rx="320" ry="320" fill="url(#glow)"/>
+  <g stroke="url(#ring)" fill="none">
+    <circle cx="400" cy="392" r="212" stroke-width="2.4"/>
+    <circle cx="400" cy="392" r="246" stroke-width="1" opacity=".5" stroke-dasharray="40 12 3 12"/>
+    <path d="M400 128v528M136 392h528" stroke-width="1" opacity=".25"/>
+    <path d="M214 206 586 578M586 206 214 578" stroke-width="1" opacity=".2"/>
+  </g>
+  <g fill="#c8463c" opacity=".62">
+    <path d="M400 222c-28 54-69 77-69 124 0 40 31 69 69 69s69-29 69-69c0-47-41-70-69-124Z"/>
+    <path d="M294 330c-46 29-57 74-40 109 17 36 56 50 91 34-26-48-33-96-51-143Z" opacity=".55"/>
+    <path d="M506 330c46 29 57 74 40 109-17 36-56 50-91 34 26-48 33-96 51-143Z" opacity=".55"/>
+  </g>
+  <g fill="#e5bd7d" opacity=".8">
+    <circle cx="400" cy="392" r="4"/>
+    <circle cx="400" cy="146" r="3"/>
+    <circle cx="400" cy="638" r="3"/>
+    <circle cx="154" cy="392" r="3"/>
+    <circle cx="646" cy="392" r="3"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".27"/>
+</svg>

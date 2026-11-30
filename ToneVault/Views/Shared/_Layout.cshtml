@@ -1,0 +1,237 @@
+@{
+    var activeNav = ViewData["ActiveNav"] as string;
+    var sectionName = ViewData["Section"] as string ?? "Visão geral";
+}
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · ToneVault</title>
+    <meta name="description" content="ToneVault é um catálogo de tons de guitarra inspirados em álbuns e um estúdio de presets, pensado para o fluxo de trabalho com processadores multi-efeitos." />
+    <style>
+        @@media (prefers-reduced-motion: no-preference) {
+            @@view-transition { navigation: auto; }
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/phase2.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    @if (activeNav == "universe")
+    {
+        <link rel="stylesheet" href="~/css/universe.css" asp-append-version="true" />
+    }
+    @if (ViewContext.RouteData.Values["action"]?.ToString() == "Details")
+    {
+        <link rel="stylesheet" href="~/css/preset-details.css" asp-append-version="true" />
+        <script defer src="~/js/signal-explorer.js" asp-append-version="true"></script>
+    }
+</head>
+<body class="@(activeNav == "overview" ? "overview" : null)">
+    <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9.3 3 .6-1h4.2l.6 2.3 2 .9 2.1-.8 2.1 3.6-1.7 1.7.2 2.2 1.7 1.5-2 3.8-2.3-.6-1.8 1.2-.4 2.3h-4.2l-.6-2.2-2-.9-2.1.8-2.1-3.7 1.6-1.6-.1-2.3-1.7-1.5 2-3.7 2.3.5 1.8-1.2z"/><circle cx="12" cy="11.8" r="3"/></symbol>
+        <symbol id="i-overview" viewBox="0 0 24 24">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" />
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" />
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" />
+        </symbol>
+        <symbol id="i-disc" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8.5" />
+            <circle cx="12" cy="12" r="2.4" />
+            <path d="M12 3.5v3" />
+        </symbol>
+        <symbol id="i-library" viewBox="0 0 24 24">
+            <path d="M4 4.5h4.3v15H4zM10.4 4.5h4.3v15h-4.3zM18.2 5.2l3.2 1.1-4.1 13.9-3.2-1.1z" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+            <path d="M12 20.2s-7.3-4.4-7.3-9.3A4.1 4.1 0 0 1 12 8.1a4.1 4.1 0 0 1 7.3 2.8c0 4.9-7.3 9.3-7.3 9.3Z" />
+        </symbol>
+        <symbol id="i-plug" viewBox="0 0 24 24">
+            <path d="M9 3v4M15 3v4M6.5 7h11v3.5a5.5 5.5 0 0 1-11 0V7ZM12 16v5" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+            <path d="m6 6 12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+            <path d="M4 12h16M14 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24">
+            <path d="M20 12H4M10 6l-6 6 6 6" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24">
+            <path d="m9 5 7 7-7 7" />
+        </symbol>
+        <symbol id="i-chevron-up" viewBox="0 0 24 24">
+            <path d="m6 15 6-6 6 6" />
+        </symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="i-database" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
+            <path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="6.8" />
+            <path d="m16 16 4.5 4.5" />
+        </symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24">
+            <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3ZM14 8l3 3" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+            <path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.2c.1 1 1 1.8 2 1.8h5.4c1 0 1.9-.8 2-1.8L17.5 7M10 11v6M14 11v6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="m5 12.5 4.5 4.5L19 7" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+            <path d="M12 4 3.5 19h17L12 4ZM12 10v4M12 16.8v.2" />
+        </symbol>
+    </svg>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Visão geral do ToneVault">
+                    <span class="brand__mark" aria-hidden="true">
+                        <svg viewBox="0 0 48 48"><path d="M3 21v7m9-15v23m9-33v42m9-29v17m9-21v24m7-16v7"/></svg>
+                    </span>
+                    <span class="brand__text">
+                        <strong>ToneVault</strong>
+                        <small>Estúdio de presets</small>
+                    </span>
+                </a>
+                <button class="icon-btn sidebar__close" type="button" data-nav-close aria-label="Fechar navegação">
+                    <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+                </button>
+            </div>
+
+            <div id="device-info" class="utility-popover" popover aria-labelledby="device-heading">
+                <div class="popover-heading"><h2 id="device-heading">Gestor de dispositivos</h2>
+                    <button class="icon-btn" type="button" popovertarget="device-info" popovertargetaction="hide" aria-label="Fechar gestor"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button></div>
+                <strong>Harley Benton DNAfx GiT</strong>
+                <p>A integração USB está em estudo. Podes consultar os parâmetros de cada preset e aplicá-los manualmente no processador.</p>
+            </div>
+            <nav class="nav" aria-label="Navegação principal">
+                <p class="nav__label">Área de trabalho</p>
+                <a class="nav__item @(activeNav == "overview" ? "is-active" : null)"
+                   asp-controller="Home" asp-action="Index"
+                   aria-current="@(activeNav == "overview" ? "page" : null)">
+                    <svg class="icon" aria-hidden="true"><use href="#i-overview" /></svg>
+                    <span>Visão geral</span>
+                </a>
+                <a class="nav__item @(activeNav == "tones" ? "is-active" : null)"
+                   asp-controller="AlbumTones" asp-action="Index"
+                   aria-current="@(activeNav == "tones" ? "page" : null)">
+                    <svg class="icon" aria-hidden="true"><use href="#i-note" /></svg>
+                    <span>Tons de álbum</span>
+                </a>
+
+                <a class="nav__item @(activeNav == "universe" ? "is-active" : null)"
+                   asp-controller="Universe" asp-action="Index" aria-current="@(activeNav == "universe" ? "page" : null)">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 16 5-9 9 5-14 4"/><circle cx="5" cy="16" r="2"/><circle cx="10" cy="7" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                    <span>Tone Universe</span>
+                </a>
+                <p class="nav__label">Coleção</p>
+                <a class="nav__item @(activeNav == "library" ? "is-active" : null)"
+                   asp-controller="Library" asp-action="Index"
+                   aria-current="@(activeNav == "library" ? "page" : null)">
+                    <svg class="icon" aria-hidden="true"><use href="#i-library" /></svg>
+                    <span>A minha biblioteca</span>
+                </a>
+                <a class="nav__item @(activeNav == "favorites" ? "is-active" : null)"
+                   asp-controller="Favorites" asp-action="Index"
+                   aria-current="@(activeNav == "favorites" ? "page" : null)">
+                    <svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
+                    <span>Favoritos</span>
+                </a>
+
+                <a class="nav__cta" asp-controller="Library" asp-action="Create">
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                    Criar preset
+                </a>
+            </nav>
+
+            <div class="sidebar__footer">
+                <div class="device-card">
+                    <div class="device-card__top">
+                        <svg class="icon" aria-hidden="true"><use href="#i-plug" /></svg>
+                        <span class="status"><span class="status-dot"></span>Indisponível</span>
+                    </div>
+                    <button type="button" class="device-card__name device-trigger" popovertarget="device-info" aria-label="Abrir gestor de dispositivos, DNAfx GiT">DNAfx GiT <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>
+                    <p class="device-card__meta">Integração USB em estudo</p>
+                </div>
+                <p class="sidebar__version">
+                    <span>ToneVault</span>
+                    <span>v0.2 · Local</span>
+                </p>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+
+        <div class="app-main">
+            <header class="topbar">
+                <button class="icon-btn topbar__menu" type="button" data-nav-open
+                        aria-controls="sidebar" aria-expanded="false" aria-label="Abrir navegação">
+                    <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+                </button>
+                <p class="crumb">
+                    <span>ToneVault</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                    <strong>@sectionName</strong>
+                </p>
+                <form class="global-search search-box" asp-controller="AlbumTones" asp-action="Index" method="get" role="search" aria-label="Pesquisa no catálogo">
+                    <button type="submit" aria-label="Pesquisar tons"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg></button>
+                    <input type="search" name="search" aria-label="Pesquisar no catálogo" placeholder="Pesquisar tons..." />
+                </form>
+                <button class="icon-btn settings-trigger" popovertarget="display-settings" aria-label="Definições de apresentação" title="Definições de apresentação">
+                    <svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg>
+                </button>
+                <div id="display-settings" class="utility-popover" popover>
+                    <strong>Apresentação</strong>
+                    <label><input type="checkbox" id="quiet-backgrounds" /> Reduzir imagens de fundo</label>
+                </div>
+            </header>
+
+            <main class="page" id="main" tabindex="-1">
+                @if (TempData["Success"] is string successMessage)
+                {
+                    <div class="flash flash--success" role="status">
+                        <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                        <span>@successMessage</span>
+                    </div>
+                }
+                @if (TempData["Error"] is string errorMessage)
+                {
+                    <div class="flash flash--error" role="alert">
+                        <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>
+                        <span>@errorMessage</span>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+
+            <footer class="site-footer">
+                <p>© @DateTime.Now.Year ToneVault</p>
+                <p>Tons de álbum são aproximações de fãs · Pensado para o fluxo DNAfx GiT</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

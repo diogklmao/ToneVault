@@ -1,0 +1,413 @@
+@model PresetEditorViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    var pageTitle = ViewData["Title"] as string ?? (isEdit ? "Editar preset" : "Criar preset");
+    var cancelController = "Library";
+    var cancelAction = isEdit ? "Details" : "Index";
+    var cancelId = Model.Id;
+}
+
+<header class="page-head editor-head">
+    <div class="page-head__copy">
+        <p class="eyebrow">Editor de tons</p>
+        <h1>@pageTitle</h1>
+        <p class="page-head__sub">
+            Define o equipamento, a equalização e a ordem dos efeitos. O preset fica guardado
+            na tua biblioteca local e pode ser alterado mais tarde.
+        </p>
+    </div>
+    <a class="btn btn--ghost" asp-controller="@cancelController" asp-action="@cancelAction"
+       asp-route-id="@cancelId">Cancelar</a>
+</header>
+
+<nav class="section-links" aria-label="Secções do editor">
+    <a href="#identity-title">Preset</a><a href="#rig-title">Equipamento</a><a href="#eq-title">Equalização</a><a href="#effects-title">Efeitos</a><a href="#notes-title">Notas</a>
+</nav>
+
+<form class="editor-form" method="post" asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Id">
+    <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+
+    <section class="panel editor-panel" aria-labelledby="identity-title">
+        <div class="section-head section-head--compact">
+            <div>
+                <p class="eyebrow">Identidade</p>
+                <h2 id="identity-title">Sobre o tom</h2>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Name">Nome do preset</label>
+                <input asp-for="Name" class="field__input" maxlength="120" autocomplete="off"
+                       placeholder="Ex.: Meu crunch de sala" />
+                <span asp-validation-for="Name" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Artist">Artista ou banda</label>
+                <input asp-for="Artist" class="field__input" maxlength="120" autocomplete="off"
+                       placeholder="Ex.: Tuna da Escola" />
+                <span asp-validation-for="Artist" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="AlbumTitle">Álbum <span class="field__optional">(opcional)</span></label>
+                <input asp-for="AlbumTitle" class="field__input" maxlength="120" autocomplete="off" />
+                <span asp-validation-for="AlbumTitle" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="SongReference">Música <span class="field__optional">(opcional)</span></label>
+                <input asp-for="SongReference" class="field__input" maxlength="160" autocomplete="off" />
+                <span asp-validation-for="SongReference" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Category">Categoria</label>
+                <select asp-for="Category" class="field__input">
+                    @foreach (var category in Enum.GetValues<ToneCategory>())
+                    {
+                        <option value="@category" selected="@(Model.Category == category)">@category.ToDisplayName()</option>
+                    }
+                </select>
+                <span asp-validation-for="Category" class="field__error"></span>
+            </div>
+
+            <div class="field field--full">
+                <label asp-for="Description">Descrição</label>
+                <textarea asp-for="Description" class="field__input" rows="4" maxlength="600"
+                          placeholder="Descreve o carácter do tom, o contexto e o que o torna especial."></textarea>
+                <span asp-validation-for="Description" class="field__error"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel editor-panel" aria-labelledby="rig-title">
+        <div class="section-head section-head--compact">
+            <div>
+                <p class="eyebrow">Equipamento</p>
+                <h2 id="rig-title">Guitarra e amplificação</h2>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Guitar">Guitarra</label>
+                <input asp-for="Guitar" class="field__input" maxlength="120" autocomplete="off"
+                       placeholder="Ex.: Fender Stratocaster" />
+                <span asp-validation-for="Guitar" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Tuning">Afinação</label>
+                <input asp-for="Tuning" class="field__input" maxlength="60" autocomplete="off"
+                       placeholder="Ex.: E standard, Drop D" />
+                <span asp-validation-for="Tuning" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Amplifier">Amplificador</label>
+                <input asp-for="Amplifier" class="field__input" maxlength="120" autocomplete="off"
+                       placeholder="Ex.: Marshall JCM800" />
+                <span asp-validation-for="Amplifier" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Cabinet">Coluna</label>
+                <input asp-for="Cabinet" class="field__input" maxlength="120" autocomplete="off"
+                       placeholder="Ex.: 4x12 Celestion V30" />
+                <span asp-validation-for="Cabinet" class="field__error"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel editor-panel" aria-labelledby="eq-title">
+        <div class="section-head section-head--compact">
+            <div>
+                <p class="eyebrow">Controlos de som</p>
+                <h2 id="eq-title">Equalização do amplificador</h2>
+            </div>
+            <span class="section-head__meta mono">Escala 0–10</span>
+        </div>
+
+        <div class="eq-grid">
+            <div class="field">
+                <label asp-for="Gain">Ganho</label>
+                <output for="Gain">@Model.Gain</output>
+                <input asp-for="Gain" class="fader" type="range" min="0" max="10" step="1" />
+                <span asp-validation-for="Gain" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Bass">Graves</label>
+                <output for="Bass">@Model.Bass</output>
+                <input asp-for="Bass" class="fader" type="range" min="0" max="10" step="1" />
+                <span asp-validation-for="Bass" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Mid">Médios</label>
+                <output for="Mid">@Model.Mid</output>
+                <input asp-for="Mid" class="fader" type="range" min="0" max="10" step="1" />
+                <span asp-validation-for="Mid" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Treble">Agudos</label>
+                <output for="Treble">@Model.Treble</output>
+                <input asp-for="Treble" class="fader" type="range" min="0" max="10" step="1" />
+                <span asp-validation-for="Treble" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Presence">Presença</label>
+                <output for="Presence">@Model.Presence</output>
+                <input asp-for="Presence" class="fader" type="range" min="0" max="10" step="1" />
+                <span asp-validation-for="Presence" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Volume">Volume</label>
+                <output for="Volume">@Model.Volume</output>
+                <input asp-for="Volume" class="fader" type="range" min="0" max="10" step="1" />
+                <span asp-validation-for="Volume" class="field__error"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel editor-panel" aria-labelledby="effects-title">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Cadeia de sinal</p>
+                <h2 id="effects-title">Efeitos</h2>
+                <p class="form-hint">
+                    A ordem dos blocos é a ordem do sinal. Usa as setas para mover um efeito
+                    e o interruptor para o ativar ou desativar sem o remover.
+                </p>
+            </div>
+            <button class="btn btn--ghost btn--small" type="button" data-add-effect>
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                Adicionar efeito
+            </button>
+        </div>
+
+        <datalist id="effect-suggestions">
+            @foreach (var suggestion in Model.EffectSuggestions)
+            {
+                <option value="@suggestion"></option>
+            }
+        </datalist>
+
+        <div class="effect-editor-list" data-effects>
+            @for (var i = 0; i < Model.Effects.Count; i++)
+            {
+                var effect = Model.Effects[i];
+                <div class="effect-editor" data-effect>
+                    <div class="effect-editor__head">
+                        <span class="effect-editor__index mono" data-effect-index>@(i + 1)</span>
+                        <strong data-effect-name>@(string.IsNullOrWhiteSpace(effect.Name) ? "Novo efeito" : effect.Name)</strong>
+                        <div class="effect-editor__controls">
+                            <button class="icon-btn icon-btn--small" type="button" data-move-up
+                                    aria-label="Mover efeito para cima" title="Mover para cima">
+                                <svg class="icon" aria-hidden="true"><use href="#i-chevron-up" /></svg>
+                            </button>
+                            <button class="icon-btn icon-btn--small" type="button" data-move-down
+                                    aria-label="Mover efeito para baixo" title="Mover para baixo">
+                                <svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+                            </button>
+                            <button class="icon-btn icon-btn--small icon-btn--danger" type="button" data-remove-effect
+                                    aria-label="Remover efeito" title="Remover efeito">
+                                <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="effect-editor__grid">
+                        <div class="field">
+                            <label>Efeito</label>
+                            <input class="field__input"
+                                   name="Effects[@i].Name"
+                                   value="@effect.Name"
+                                   list="effect-suggestions" aria-label="Nome do efeito"
+                                   maxlength="100"
+                                   placeholder="Ex.: Ibanez TS808"
+                                   autocomplete="off"
+                                   required />
+                        </div>
+
+                        <div class="field">
+                            <label>Tipo</label>
+                            <select class="field__input" aria-label="Tipo de efeito" name="Effects[@i].Type">
+                                @foreach (var type in Enum.GetValues<EffectType>())
+                                {
+                                    <option value="@type" selected="@(effect.Type == type)">@type.ToDisplayName()</option>
+                                }
+                            </select>
+                        </div>
+
+                        <label class="toggle field--toggle">
+                            <input type="checkbox" name="Effects[@i].IsEnabled" value="true"
+                                   checked="@effect.IsEnabled" />
+                            <input type="hidden" name="Effects[@i].IsEnabled" value="false" />
+                            <span>Ativo na cadeia</span>
+                        </label>
+                    </div>
+
+                    <div class="effect-editor__params" data-params>
+                        <p class="effect-editor__params-label">Parâmetros</p>
+                        @for (var j = 0; j < effect.Parameters.Count; j++)
+                        {
+                            var parameter = effect.Parameters[j];
+                            <div class="param-row" data-param>
+                                <input class="field__input"
+                                       name="Effects[@i].Parameters[@j].Key"
+                                       value="@parameter.Key"
+                                       maxlength="40"
+                                       placeholder="Parâmetro"
+                                       aria-label="Nome do parâmetro" />
+                                <input class="field__input"
+                                       name="Effects[@i].Parameters[@j].Value"
+                                       value="@parameter.Value"
+                                       maxlength="60"
+                                       placeholder="Valor"
+                                       aria-label="Valor do parâmetro" />
+                                <button class="icon-btn icon-btn--small" type="button" data-remove-param
+                                        aria-label="Remover parâmetro" title="Remover parâmetro">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+                                </button>
+                            </div>
+                        }
+                        <button class="text-link effect-editor__add-param" type="button" data-add-param>
+                            <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                            Adicionar parâmetro
+                        </button>
+                    </div>
+                </div>
+            }
+
+            <p class="effects-empty" data-effects-empty>
+                Ainda não adicionaste efeitos. O preset pode funcionar apenas com guitarra
+                e amplificador, ou podes adicionar a tua cadeia agora.
+            </p>
+        </div>
+    </section>
+
+    <section class="panel editor-panel" aria-labelledby="notes-title">
+        <div class="section-head section-head--compact">
+            <div>
+                <p class="eyebrow">Notas</p>
+                <h2 id="notes-title">Detalhes para tocar</h2>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="field field--full">
+                <label asp-for="AdditionalParameters">
+                    Parâmetros adicionais <span class="field__optional">(opcional)</span>
+                </label>
+                <textarea asp-for="AdditionalParameters" class="field__input" rows="3" maxlength="600"
+                          placeholder="Ex.: volume da guitarra a 8, pickup do braço, palheta rígida."></textarea>
+                <span asp-validation-for="AdditionalParameters" class="field__error"></span>
+            </div>
+
+            <div class="field field--full">
+                <label asp-for="Notes">
+                    Notas de estúdio <span class="field__optional">(opcional)</span>
+                </label>
+                <textarea asp-for="Notes" class="field__input" rows="4" maxlength="1200"
+                          placeholder="Como tocar, o que ajustar em salas diferentes, erros a evitar."></textarea>
+                <span asp-validation-for="Notes" class="field__error"></span>
+            </div>
+        </div>
+    </section>
+
+    <div class="editor-actions">
+        <button class="btn btn--primary" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+            Guardar preset
+        </button>
+        <a class="btn btn--ghost" asp-controller="@cancelController" asp-action="@cancelAction"
+           asp-route-id="@cancelId">Cancelar</a>
+    </div>
+</form>
+
+<template id="effect-template">
+    <div class="effect-editor" data-effect>
+        <div class="effect-editor__head">
+            <span class="effect-editor__index mono" data-effect-index>1</span>
+            <strong data-effect-name>Novo efeito</strong>
+            <div class="effect-editor__controls">
+                <button class="icon-btn icon-btn--small" type="button" data-move-up
+                        aria-label="Mover efeito para cima" title="Mover para cima">
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-up" /></svg>
+                </button>
+                <button class="icon-btn icon-btn--small" type="button" data-move-down
+                        aria-label="Mover efeito para baixo" title="Mover para baixo">
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+                </button>
+                <button class="icon-btn icon-btn--small icon-btn--danger" type="button" data-remove-effect
+                        aria-label="Remover efeito" title="Remover efeito">
+                    <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="effect-editor__grid">
+            <div class="field">
+                <label>Efeito</label>
+                <input class="field__input"
+                       name="Effects[__e__].Name"
+                       value=""
+                       list="effect-suggestions" aria-label="Nome do efeito"
+                       maxlength="100"
+                       placeholder="Ex.: Ibanez TS808"
+                       autocomplete="off"
+                       required />
+            </div>
+
+            <div class="field">
+                <label>Tipo</label>
+                <select class="field__input" aria-label="Tipo de efeito" name="Effects[__e__].Type">
+                    @foreach (var type in Enum.GetValues<EffectType>())
+                    {
+                        <option value="@type" selected="@(type == EffectType.Overdrive)">@type.ToDisplayName()</option>
+                    }
+                </select>
+            </div>
+
+            <label class="toggle field--toggle">
+                <input type="checkbox" name="Effects[__e__].IsEnabled" value="true" checked />
+                <input type="hidden" name="Effects[__e__].IsEnabled" value="false" />
+                <span>Ativo na cadeia</span>
+            </label>
+        </div>
+
+        <div class="effect-editor__params" data-params>
+            <p class="effect-editor__params-label">Parâmetros</p>
+            <button class="text-link effect-editor__add-param" type="button" data-add-param>
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                Adicionar parâmetro
+            </button>
+        </div>
+    </div>
+</template>
+
+<template id="parameter-template">
+    <div class="param-row" data-param>
+        <input class="field__input"
+               name="Effects[__e__].Parameters[__p__].Key"
+               value=""
+               maxlength="40"
+               placeholder="Parâmetro"
+               aria-label="Nome do parâmetro" />
+        <input class="field__input"
+               name="Effects[__e__].Parameters[__p__].Value"
+               value=""
+               maxlength="60"
+               placeholder="Valor"
+               aria-label="Valor do parâmetro" />
+        <button class="icon-btn icon-btn--small" type="button" data-remove-param
+                aria-label="Remover parâmetro" title="Remover parâmetro">
+            <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+    </div>
+</template>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

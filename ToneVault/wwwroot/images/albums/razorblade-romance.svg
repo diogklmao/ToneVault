@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">Razorblade Romance — ilustração original ToneVault</title>
+  <defs>
+    <radialGradient id="bg" cx="48%" cy="44%" r="78%">
+      <stop offset="0" stop-color="#3a0e17"/>
+      <stop offset=".5" stop-color="#150609"/>
+      <stop offset="1" stop-color="#050304"/>
+    </radialGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f5f6"/>
+      <stop offset=".4" stop-color="#b0b7bd"/>
+      <stop offset=".6" stop-color="#5e666d"/>
+      <stop offset="1" stop-color="#d8dde1"/>
+    </linearGradient>
+    <radialGradient id="heart" cx="42%" cy="34%" r="64%">
+      <stop offset="0" stop-color="#d86372" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8c2333" stop-opacity=".03"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <path d="M400 650C190 510 128 328 230 234 316 154 394 216 400 274 406 216 484 154 570 234 672 328 610 510 400 650Z"
+        fill="url(#heart)" stroke="#b34255" stroke-opacity=".55" stroke-width="2"/>
+  <g transform="rotate(-38 400 400)">
+    <rect x="118" y="386" width="564" height="28" rx="4" fill="url(#blade)"/>
+    <rect x="118" y="386" width="564" height="6" rx="3" fill="#ffffff" opacity=".4"/>
+    <path d="M682 386l42 14-42 14Z" fill="#dfe4e7"/>
+    <rect x="118" y="380" width="42" height="40" rx="5" fill="#2a3036"/>
+  </g>
+  <path d="M400 650C190 510 128 328 230 234" fill="none" stroke="#e0a253" stroke-opacity=".24" stroke-width="1.2"/>
+  <g fill="#e0a253" opacity=".55">
+    <circle cx="230" cy="604" r="2"/>
+    <circle cx="590" cy="620" r="1.5"/>
+    <circle cx="648" cy="202" r="1.2"/>
+    <circle cx="152" cy="268" r="1"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".25"/>
+</svg>

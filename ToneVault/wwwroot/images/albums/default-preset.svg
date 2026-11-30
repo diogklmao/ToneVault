@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">Preset pessoal — ilustração original ToneVault</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="78%">
+      <stop offset="0" stop-color="#232830"/>
+      <stop offset=".56" stop-color="#101317"/>
+      <stop offset="1" stop-color="#060708"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0a253" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#e0a253" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#f2bb72" stop-opacity=".95"/>
+      <stop offset=".75" stop-color="#e0a253" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#e0a253" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g fill="none" stroke="#2d353d">
+    <circle cx="400" cy="400" r="238"/>
+    <circle cx="400" cy="400" r="286"/>
+  </g>
+  <g fill="none" stroke="url(#wave)" stroke-width="3" stroke-linecap="round">
+    <path d="M102 400h70l32-84 56 188 64-252 58 296 52-204 44 116 44-60h176"/>
+  </g>
+  <g fill="#e0a253" opacity=".65">
+    <circle cx="400" cy="400" r="5"/>
+    <circle cx="400" cy="162" r="3"/>
+    <circle cx="400" cy="638" r="3"/>
+    <circle cx="162" cy="400" r="3"/>
+    <circle cx="638" cy="400" r="3"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".26"/>
+</svg>

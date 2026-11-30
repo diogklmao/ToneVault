@@ -1,0 +1,75 @@
+@model PresetListViewModel
+@{
+    ViewData["ShowFavoritesFilter"] = true;
+    var libraryIsEmpty = Model.TotalCount == 0;
+}
+
+<header class="page-head">
+    <div class="page-head__copy">
+        <p class="eyebrow">Coleção pessoal</p>
+        <h1>A minha biblioteca</h1>
+        <p class="page-head__sub">
+            Os teus presets, guardados localmente. Cria tons de raiz, adapta referências do
+            catálogo e mantém a tua cadeia de sinal organizada.
+        </p>
+        <div class="page-head__actions">
+            <a class="btn btn--primary" asp-action="Create">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                Criar preset
+            </a>
+            <a class="btn btn--ghost" asp-controller="AlbumTones" asp-action="Index">
+                Explorar catálogo
+            </a>
+        </div>
+    </div>
+    <div class="page-head__count" aria-label="@Model.TotalCount presets na biblioteca">
+        <span class="page-head__number">@Model.TotalCount.ToString("D2")</span>
+        <span class="page-head__unit">presets</span>
+    </div>
+</header>
+
+@if (!libraryIsEmpty)
+{
+    <partial name="_CatalogueFilters" model="Model" />
+}
+
+@if (libraryIsEmpty)
+{
+    <section class="empty-state">
+        <svg class="empty-icon icon" aria-hidden="true"><use href="#i-library" /></svg>
+        <p class="eyebrow">Biblioteca vazia</p>
+        <h2>Ainda não criaste nenhum preset.</h2>
+        <p>
+            Começa do zero com o teu equipamento ou guarda um tom de álbum na biblioteca
+            para o usares como ponto de partida.
+        </p>
+        <div class="empty-state__actions">
+            <a class="btn btn--primary" asp-action="Create">Criar o meu primeiro preset</a>
+            <a class="btn btn--ghost" asp-controller="AlbumTones" asp-action="Index">Ver tons de álbum</a>
+        </div>
+    </section>
+}
+else if (Model.Presets.Count == 0)
+{
+    <section class="empty-state">
+        <svg class="empty-icon icon" aria-hidden="true"><use href="#i-library" /></svg>
+        <p class="eyebrow">Sem resultados</p>
+        <h2>Nenhum preset corresponde a estes filtros.</h2>
+        <p>Altera a pesquisa ou limpa os filtros para veres a biblioteca completa.</p>
+        <a class="btn btn--ghost" asp-action="Index">Limpar filtros</a>
+    </section>
+}
+else
+{
+    <div class="tone-grid">
+        @foreach (var preset in Model.Presets)
+        {
+            <partial name="_PresetCard" model="preset" />
+        }
+    </div>
+}
+
+<p class="disclaimer">
+    Os presets pessoais são armazenados na base de dados local do ToneVault e continuam
+    disponíveis depois de reiniciares a aplicação.
+</p>

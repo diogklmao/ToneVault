@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">Dire Straits — original ToneVault artwork</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#191412"/>
+      <stop offset=".32" stop-color="#4c2f28"/>
+      <stop offset=".58" stop-color="#a45e3e"/>
+      <stop offset=".76" stop-color="#dfa06b"/>
+      <stop offset="1" stop-color="#251814"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9d8a4"/>
+      <stop offset="1" stop-color="#e7a267"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#sky)"/>
+  <circle cx="516" cy="474" r="112" fill="url(#sun)" opacity=".92"/>
+  <g stroke="#f2b47a" stroke-width="1" opacity=".28">
+    <path d="M0 286h800"/>
+    <path d="M0 330h540"/>
+    <path d="M180 372h620"/>
+    <path d="M0 420h800"/>
+    <path d="M0 500h340"/>
+    <path d="M560 540h240"/>
+  </g>
+  <path d="M0 566h800v234H0z" fill="#130f0e"/>
+  <path d="M0 566h800" stroke="#0b0908" stroke-width="3"/>
+  <g fill="none" stroke="#0b0908" stroke-linecap="round">
+    <path d="M148 566V438M122 454h52M128 472h40" stroke-width="6"/>
+    <path d="M418 566V456M392 470h52M398 488h40" stroke-width="5"/>
+    <path d="M684 566V430M658 446h52M664 464h40" stroke-width="6"/>
+    <path d="M148 450C250 486 316 492 418 468" stroke-width="2" opacity=".9"/>
+    <path d="M418 466C510 444 592 438 684 442" stroke-width="2" opacity=".9"/>
+  </g>
+  <g stroke="#f4c08c" stroke-width="1" opacity=".18">
+    <path d="M0 596h800"/>
+    <path d="M0 640h800"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".2"/>
+</svg>

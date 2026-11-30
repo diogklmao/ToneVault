@@ -1,0 +1,22 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<div class="error-page">
+    <p class="eyebrow">Sinal perdido</p>
+    <h1>Algo não correu como esperado.</h1>
+    <p class="error-page__text">
+        Não foi possível concluir o pedido. A tua biblioteca não foi alterada.
+    </p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="error-page__id mono">Identificador do pedido: @Model.RequestId</p>
+    }
+
+    <a class="btn btn--primary" asp-controller="Home" asp-action="Index">
+        Voltar à visão geral
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+    </a>
+</div>

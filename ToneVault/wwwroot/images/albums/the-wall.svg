@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">The Wall — original ToneVault artwork</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1114"/>
+      <stop offset=".5" stop-color="#150b0d"/>
+      <stop offset="1" stop-color="#070607"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="66%" cy="30%" r="52%">
+      <stop offset="0" stop-color="#c8443c" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#7e2828" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#7e2828" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1e7db"/>
+      <stop offset="1" stop-color="#c9b9a6"/>
+    </linearGradient>
+    <pattern id="bricks" width="160" height="92" patternUnits="userSpaceOnUse">
+      <rect width="160" height="92" fill="#170a0c"/>
+      <rect x="3" y="3" width="74" height="40" rx="2" fill="#3a161a"/>
+      <rect x="83" y="3" width="74" height="40" rx="2" fill="#301215"/>
+      <rect x="-37" y="49" width="74" height="40" rx="2" fill="#341317"/>
+      <rect x="43" y="49" width="74" height="40" rx="2" fill="#2c1114"/>
+      <rect x="123" y="49" width="74" height="40" rx="2" fill="#38151a"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070607" stop-opacity=".05"/>
+      <stop offset=".65" stop-color="#070607" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#070607" stop-opacity=".92"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#halo)"/>
+  <circle cx="548" cy="250" r="142" fill="url(#moon)" opacity=".93"/>
+  <g>
+    <rect x="0" y="392" width="800" height="408" fill="url(#bricks)"/>
+    <rect x="0" y="392" width="800" height="408" fill="url(#fade)"/>
+  </g>
+  <rect x="0" y="392" width="800" height="5" fill="#0b0708"/>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".22"/>
+</svg>

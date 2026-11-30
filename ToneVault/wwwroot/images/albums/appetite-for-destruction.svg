@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">Appetite for Destruction — ilustração original ToneVault</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="78%">
+      <stop offset="0" stop-color="#3b1212"/>
+      <stop offset=".55" stop-color="#170809"/>
+      <stop offset="1" stop-color="#070505"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cf4a36"/>
+      <stop offset=".6" stop-color="#84251f"/>
+      <stop offset="1" stop-color="#3d1010"/>
+    </linearGradient>
+    <linearGradient id="thorn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7b27a"/>
+      <stop offset="1" stop-color="#6b4a2b"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g transform="translate(400 400)">
+    <g fill="none" stroke="url(#thorn)" stroke-width="5" stroke-linecap="round">
+      <path d="M-282 250C-160 120-90 30-12-8"/>
+      <path d="M-248 118c-38-6-61-31-74-60M-166 38c-9-37-3-65 13-84M-74-4c8-30 27-52 53-67"/>
+    </g>
+    <g fill="url(#petal)" stroke="#e2694d" stroke-opacity=".32" stroke-width="1.4">
+      <path d="M0-58C78-190 236-190 206-60 191 5 89 39 0 38-89 39-191 5-206-60-236-190-78-190 0-58Z"/>
+      <path d="M-22-156C63-238 169-206 152-120 140-63 76-22 4-18-58-15-124-45-132-105-136-127-127-143-22-156Z" opacity=".74"/>
+      <path d="M-8-198C47-259 120-237 111-173 103-121 58-86 6-82-38-80-86-104-94-151-97-171-77-207-8-198Z" opacity=".52"/>
+      <path d="M0 38C90 58 170 120 146 192 118 272 33 286-20 248-78 284-170 248-179 177-188 106-92 59 0 38Z" opacity=".72"/>
+      <path d="M-206-60C-292-28-344 34-301 88-254 147-166 127-139 82-113 39-129-22-206-60Z" opacity=".5"/>
+    </g>
+    <circle cx="0" cy="-52" r="24" fill="#160909" stroke="#e2a253" stroke-width="1.5" opacity=".85"/>
+    <g fill="none" stroke="#e2a253" stroke-opacity=".24">
+      <circle r="286"/>
+      <circle r="320"/>
+    </g>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".25"/>
+</svg>

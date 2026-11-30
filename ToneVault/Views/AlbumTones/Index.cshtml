@@ -1,0 +1,46 @@
+@model PresetListViewModel
+
+<header class="page-head">
+    <div class="page-head__copy">
+        <p class="eyebrow">Catálogo</p>
+        <h1>Tons de álbum</h1>
+        <p class="page-head__sub">
+            Explora tons de guitarra por artista, álbum ou carácter do som.
+        </p>
+    </div>
+    <div class="page-head__count" aria-label="@Model.TotalCount tons de álbum no catálogo">
+        <span class="page-head__number">@Model.TotalCount.ToString("D2")</span>
+        <span class="page-head__unit">tons</span>
+    </div>
+</header>
+
+<partial name="_CatalogueFilters" model="Model" />
+
+@if (Model.Presets.Count == 0)
+{
+    <section class="empty-state">
+        <svg class="empty-icon icon" aria-hidden="true"><use href="#i-search" /></svg>
+        <p class="eyebrow">Sem resultados</p>
+        <h2>Nenhum tom corresponde a estes filtros.</h2>
+        <p>
+            Experimenta outra pesquisa, outro artista ou limpa os filtros para voltares
+            ao catálogo completo.
+        </p>
+        <a class="btn btn--ghost" asp-action="Index">Limpar filtros</a>
+    </section>
+}
+else
+{
+    <div class="tone-grid">
+        @foreach (var preset in Model.Presets)
+        {
+            <partial name="_PresetCard" model="preset" />
+        }
+    </div>
+}
+
+<p class="disclaimer">
+    Tons de álbum são aproximações independentes criadas por fãs, inspiradas nas gravações
+    referidas. Não são presets oficiais e o ToneVault não está afiliado aos artistas, editoras
+    ou fabricantes de equipamento mencionados.
+</p>

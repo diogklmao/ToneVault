@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">Metallica (The Black Album) — ilustração original ToneVault</title>
+  <defs>
+    <radialGradient id="steel" cx="50%" cy="34%" r="74%">
+      <stop offset="0" stop-color="#2b3034"/>
+      <stop offset=".52" stop-color="#14171a"/>
+      <stop offset="1" stop-color="#060707"/>
+    </radialGradient>
+    <linearGradient id="coil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#71777c"/>
+      <stop offset=".45" stop-color="#33383c"/>
+      <stop offset="1" stop-color="#15181a"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".07"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#steel)"/>
+  <rect width="800" height="800" fill="url(#sheen)"/>
+  <circle cx="400" cy="352" r="228" fill="none" stroke="#3a3f43" stroke-width="1.4" opacity=".75"/>
+  <circle cx="400" cy="352" r="150" fill="none" stroke="#2c3033" stroke-width="1" opacity=".8"/>
+  <path d="M283 566c-58-70-18-146 55-150 76-4 116-76 74-128-34-42-102-31-132 8"
+        fill="none" stroke="#08090a" stroke-width="48" stroke-linecap="round" opacity=".9"/>
+  <path d="M283 566c-58-70-18-146 55-150 76-4 116-76 74-128-34-42-102-31-132 8"
+        fill="none" stroke="url(#coil)" stroke-width="23" stroke-linecap="round" opacity=".7"/>
+  <path d="M283 566c-58-70-18-146 55-150 76-4 116-76 74-128-34-42-102-31-132 8"
+        fill="none" stroke="#a2a8ac" stroke-width="1.6" stroke-linecap="round" opacity=".28"/>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".26"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">The Dark Side of the Moon — ilustração original ToneVault</title>
+  <defs>
+    <radialGradient id="bg" cx="46%" cy="40%" r="82%">
+      <stop offset="0" stop-color="#101d34"/>
+      <stop offset=".55" stop-color="#080d18"/>
+      <stop offset="1" stop-color="#030406"/>
+    </radialGradient>
+    <radialGradient id="eclipse" cx="38%" cy="34%" r="66%">
+      <stop offset="0" stop-color="#06080c"/>
+      <stop offset=".72" stop-color="#0b1019"/>
+      <stop offset=".9" stop-color="#8d969f"/>
+      <stop offset="1" stop-color="#dce1e5"/>
+    </radialGradient>
+    <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d66a55" stop-opacity="0"/>
+      <stop offset=".16" stop-color="#d66a55" stop-opacity=".9"/>
+      <stop offset=".34" stop-color="#e0a253" stop-opacity=".85"/>
+      <stop offset=".52" stop-color="#c3d37f" stop-opacity=".8"/>
+      <stop offset=".7" stop-color="#6cc7b8" stop-opacity=".8"/>
+      <stop offset=".86" stop-color="#8294d6" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#8294d6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="354" cy="352" r="216" fill="url(#eclipse)"/>
+  <g fill="none" stroke="#2b3541" opacity=".7">
+    <circle cx="354" cy="352" r="252"/>
+    <circle cx="354" cy="352" r="288" stroke-dasharray="2 9"/>
+  </g>
+  <rect x="84" y="550" width="632" height="9" rx="4.5" fill="url(#spectrum)" opacity=".8"/>
+  <rect x="148" y="580" width="504" height="3" rx="1.5" fill="url(#spectrum)" opacity=".38"/>
+  <rect x="214" y="604" width="372" height="1.5" rx=".75" fill="url(#spectrum)" opacity=".24"/>
+  <g fill="#d8dde2" opacity=".65">
+    <circle cx="584" cy="182" r="2"/>
+    <circle cx="650" cy="256" r="1.5"/>
+    <circle cx="530" cy="132" r="1.2"/>
+    <circle cx="702" cy="150" r="1"/>
+    <circle cx="608" cy="318" r="1.2"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".24"/>
+</svg>

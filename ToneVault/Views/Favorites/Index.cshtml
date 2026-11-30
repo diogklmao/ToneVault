@@ -1,0 +1,64 @@
+@model PresetListViewModel
+@{
+    ViewData["ShowFavoritesFilter"] = false;
+    var hasNoFavoritesAtAll = Model.TotalCount == 0;
+}
+
+<header class="page-head">
+    <div class="page-head__copy">
+        <p class="eyebrow">Seleção pessoal</p>
+        <h1>Favoritos</h1>
+        <p class="page-head__sub">
+            Os tons que escolheste no catálogo e na tua biblioteca.
+        </p>
+    </div>
+    <div class="page-head__count" aria-label="@Model.TotalCount favoritos">
+        <span class="page-head__number">@Model.TotalCount.ToString("D2")</span>
+        <span class="page-head__unit">favoritos</span>
+    </div>
+</header>
+
+@if (!hasNoFavoritesAtAll)
+{
+    <partial name="_CatalogueFilters" model="Model" />
+}
+
+@if (hasNoFavoritesAtAll)
+{
+    <section class="empty-state">
+        <svg class="empty-icon icon" aria-hidden="true"><use href="#i-heart" /></svg>
+        <p class="eyebrow">Ainda sem favoritos</p>
+        <h2>Marca os tons de que mais gostas.</h2>
+        <p>
+            Usa o coração nos cartões do catálogo ou na página de detalhes. Os tons que marcares aparecem aqui.
+        </p>
+        <div class="empty-state__actions">
+            <a class="btn btn--primary" asp-controller="AlbumTones" asp-action="Index">Explorar tons de álbum</a>
+            <a class="btn btn--ghost" asp-controller="Library" asp-action="Index">Ir para a biblioteca</a>
+        </div>
+    </section>
+}
+else if (Model.Presets.Count == 0)
+{
+    <section class="empty-state">
+        <svg class="empty-icon icon" aria-hidden="true"><use href="#i-heart" /></svg>
+        <p class="eyebrow">Sem resultados</p>
+        <h2>Nenhum favorito corresponde a estes filtros.</h2>
+        <p>Altera a pesquisa ou limpa os filtros para veres todos os favoritos.</p>
+        <a class="btn btn--ghost" asp-action="Index">Limpar filtros</a>
+    </section>
+}
+else
+{
+    <div class="tone-grid">
+        @foreach (var preset in Model.Presets)
+        {
+            <partial name="_PresetCard" model="preset" />
+        }
+    </div>
+}
+
+<p class="disclaimer">
+    Remove um favorito com o mesmo coração que usaste para o adicionar. A alteração é
+    gravada imediatamente na biblioteca local.
+</p>

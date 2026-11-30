@@ -1,0 +1,141 @@
+﻿/* Studio shell */
+.card-note { display: none; }
+.brand__mark, .brand__mark svg { width: 49px; height: 49px; }
+.brand__mark path { fill: none; stroke: var(--studio-orange); stroke-width: 4.6; }
+.sidebar {
+    background: linear-gradient(#0b0c0df2 30%, #0b0c0d91 63%, #0b0c0dde 84%),
+        url("../images/guitar.jpg") center 86% / 100% auto no-repeat, #0b0c0d;
+}
+.sidebar__brand { padding: 24px 23px 22px; }
+.brand__text small, .nav__label, .crumb, .sidebar__version { font-family: var(--font-body); letter-spacing: normal; }
+.brand__text small { font-size: 10px; }
+.nav { gap: 3px; }
+.nav__label { font-weight: 600; font-size: 12px; }
+.nav__item { min-height: 43px; font-size: 14px; }
+.nav__item.is-active { background: #322218; color: var(--accent); }
+.nav__item.is-active::before { top: 0; bottom: 0; width: 4px; }
+.nav__cta { margin: 16px 4px 0; min-height: 43px; background: linear-gradient(#ff973f,#e57824); font-size: 14px; }
+.sidebar__footer { border: 0; padding: 14px 19px 21px; }
+.device-card { background: #101012e3; }
+.device-card__top > .icon { display: none; }
+.device-card .status-dot { background: #8e949b; width: 9px; height: 9px; }
+.device-card__name { font-size: 14px; }
+.device-card__meta, .sidebar__version { font-size: 12px; }
+.sidebar__version { justify-content: center; gap: 4px; text-transform: none; }
+.topbar { min-height: 56px; gap: 18px; padding-inline: 35px 22px; background: #0e0e10; }
+.crumb { text-transform: none; font-size: 15px; }
+.global-search { flex-basis: 285px; border-radius: 13px; background: #161618; }
+.settings-trigger { border: none; background: #171719; }
+#display-settings { inset: 52px 16px auto auto; padding: 16px; background: #202022; color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; }
+#display-settings label { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+#display-settings input { accent-color: var(--accent); }
+@media (min-width: 901px) {
+    .app-shell { grid-template-columns: 232px minmax(0,1fr); }
+}
+
+/* Overview */
+.overview { background: #0c0c0e; }
+.overview .page { max-width: 1760px; padding: 32px 24px 48px 35px; }
+.studio-heading { align-items: end; margin-bottom: 18px; }
+.studio-heading h1 { font-size: clamp(32px,2.6vw,44px); font-weight: 700; letter-spacing: -.045em; }
+.studio-heading h1 span, .overview .text-link { color: var(--accent); }
+.studio-heading p { font-size: clamp(16px,1.16vw,20px); color: #dbdbde; margin-top: 2px; line-height: 1.45; }
+.highlight-controls { display: flex; align-items: center; gap: 6px; }
+.highlight-controls[hidden], .feature[hidden] { display: none; }
+.highlight-controls button { display: grid; place-items: center; cursor: pointer; }
+.slide-dot { width: 28px; height: 28px; border: 0; background: none; padding: 0; }
+.slide-dot::after { content: ""; width: 100%; height: 7px; border-radius: 8px; background: #565659; }
+.slide-dot[aria-pressed=true]::after { background: var(--accent); }
+.slide-arrow { height: 28px; width: 28px; padding: 4px; border: 1px solid var(--border); border-radius: 50%; background: #171718; color: var(--text-soft); }
+.slide-arrow:hover { color: var(--accent); }
+.slide-arrow[data-slide-step="-1"] svg { transform: rotate(180deg); }
+.feature {
+    isolation: isolate; position: relative; grid-template-columns: 55% 45%; min-height: 330px;
+    background: #171719; border-color: #4a4542; border-radius: 16px;
+}
+.feature::before { content: ""; position: absolute; z-index: -1; inset: 0;
+    background: linear-gradient(90deg,#111113 3%,#101012ed 30%,#12121344 60%,#14141636),
+        url("../images/concert.jpg") center 64% / cover;
+}
+.feature__body { padding: 24px clamp(24px,3vw,50px); }
+.feature-kicker { color: var(--accent); font: 700 14px var(--font-body); letter-spacing: .005em; margin-bottom: 15px; }
+.feature-kicker span { font-size: 21px; line-height: 1; }
+.feature__top { color: #d4d4da; font-size: 15px; gap: 10px; }
+.feature .chip, .dashboard-cards .chip { font: 600 13px var(--font-body); text-transform: none; letter-spacing: normal; }
+.feature .chip { background: #422719; color: #ffa257; border-color: #634025; }
+.feature__title { margin: 8px 0; font-size: clamp(38px,3.5vw,58px); font-weight: 700; }
+.feature__desc { margin: 10px 0 17px; font-size: 16px; line-height: 1.42; max-width: 55ch; color: #d4d4d7; }
+.feature .btn { font-size: 14px; background: linear-gradient(#ff993f,#e77a26); box-shadow: 0 3px 12px #f47f2a32; }
+.feature__art { grid-area: 1 / 2; background: none; min-height: 0; padding: 5px 0; }
+.record-sleeve { width: min(66%,312px); margin-right: 28%; transform: perspective(900px) rotateY(-9deg) rotateZ(-1deg); }
+.record-sleeve img { border: 1px solid #373638; border-radius: 4px; }
+.record-sleeve::before { inset: 4% -28% 4% 34%; }
+.overview .section { margin-top: 32px; }
+.overview .section-head { align-items: center; margin-bottom: 19px; }
+.overview .section h2 { border-left: 5px solid var(--accent); padding-left: 12px; font-size: 24px; }
+.overview .text-link { font: 600 15px var(--font-body); text-transform: none; letter-spacing: normal; }
+.dashboard-cards { grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(12px,1.4vw,24px); }
+.dashboard-cards .tone-card { background: #151517; border-color: #353537; box-shadow: 0 6px 14px #0005; }
+.dashboard-cards .tone-card:hover { border-color: var(--accent-line); }
+.dashboard-cards .tone-card__art img { aspect-ratio: 1.36; object-fit: cover; object-position: center; }
+.dashboard-cards .tone-card__art .chip { top: auto; bottom: 6px; left: 10px; padding: 3px 8px; background: #262323ec; }
+.dashboard-cards .favorite-btn { width: 34px; height: 34px; background: #101012ca; }
+.dashboard-cards .tone-card__body { padding: 11px 16px 16px; }
+.dashboard-cards .tone-card__title { font-size: 17px; font-weight: 600; }
+.dashboard-cards .tone-card__artist { margin-top: 0; font-size: 14px; }
+.dashboard-cards .tone-card__album { display: flex; gap: 5px; align-items: center; margin: auto 0 0; padding-top: 9px; color: #aeafb6; font: 12px var(--font-body); letter-spacing: normal; text-transform: none; }
+.dashboard-cards .card-note { display: inline; width: 13px; height: 13px; }
+.dashboard-cards .card-source, .dashboard-cards .tone-card__meta { display: none; }
+.overview .dashboard-grid { margin-top: 54px; }
+.quiet-backgrounds .sidebar, .quiet-backgrounds .feature::before { background-image: none; }
+
+@media (max-width: 1250px) {
+    .dashboard-cards { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+    .overview .page { padding: 26px 22px; }
+    .record-sleeve { margin-right: 15%; }
+}
+@media (max-width: 700px) {
+    .overview .page { padding: 22px 16px 36px; }
+    .studio-heading { align-items: flex-start; gap: 6px; }
+    .feature { grid-template-columns: 1fr; }
+    .feature__body { grid-area: 2 / 1; padding: 18px 20px 24px; }
+    .feature__art { grid-area: 1 / 1; padding: 18px 0 0; }
+    .record-sleeve { width: min(40%,170px); margin-right: 8%; }
+    .feature::before { background-position: center, 68% center; }
+    .dashboard-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .topbar { gap: 8px; padding-inline: 12px; }
+    .global-search { max-width: 44%; }
+    .overview .section h2 { font-size: 20px; }
+    .dashboard-cards .tone-card__body { padding: 10px; }
+}
+@media (max-width: 390px) {
+    .dashboard-cards { grid-template-columns: 1fr; }
+    .settings-trigger { flex-shrink: 0; }
+}
+
+.dashboard-cards .tone-card__art img { object-position: center 12%; }
+.dashboard-cards .tone-card__art .chip--highgain { background: #422310f2; color: #ffab64; }
+.dashboard-cards .tone-card__art .chip--lead { background: #482023f2; color: #ffaaaa; }
+.dashboard-cards .tone-card__art .chip--crunch { background: #2d3b1af2; color: #c1e391; }
+.dashboard-cards .tone-card__art .chip--ambient { background: #172e43f2; color: #a1d9fc; }
+
+.recent-tones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.recent-tones a { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.recent-tones a:hover { border-color: var(--accent-line); }
+.recent-tones img { border-radius: 5px; }
+.recent-tones small { display: block; color: var(--text-soft); }
+.recent-tones svg { margin-left: auto; color: var(--accent); }
+@media (max-width: 700px) {
+    .feature::before { background-image: linear-gradient(0deg,#101012 5%,#101012ee 44%,#10101230 100%), url("../images/concert.jpg"); }
+    .feature__desc { color: var(--text); }
+    .crumb { min-width: 0; }
+    .crumb strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .feature__top { flex-wrap: wrap; }
+    .quiet-backgrounds .feature::before { background-image: none; }
+}
+@media (pointer: coarse) {
+    :is(.slide-arrow,.slide-dot,.dashboard-cards .favorite-btn,.favorite-btn,.icon-btn,.stage-navigation button,.filter,.toggle) { min-height: 44px; }
+    :is(.slide-arrow,.slide-dot,.dashboard-cards .favorite-btn,.favorite-btn,.icon-btn) { min-width: 44px; }
+}

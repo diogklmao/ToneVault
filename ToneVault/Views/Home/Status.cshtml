@@ -1,0 +1,28 @@
+@model int
+@{
+    var isNotFound = Model == 404;
+}
+
+<div class="error-page">
+    <p class="eyebrow">@(isNotFound ? "Página não encontrada" : "Pedido não concluído")</p>
+    @if (isNotFound)
+    {
+        <h1>Não encontrámos esta página.</h1>
+        <p class="error-page__text">
+            O endereço pode estar errado ou o preset pode já não existir. Confirma o link
+            ou volta ao catálogo para continuares a explorar.
+        </p>
+    }
+    else
+    {
+        <h1>Não foi possível concluir o pedido.</h1>
+        <p class="error-page__text">
+            O servidor devolveu o estado @Model. Tenta novamente ou volta à visão geral.
+        </p>
+    }
+
+    <a class="btn btn--primary" asp-controller="Home" asp-action="Index">
+        Voltar à visão geral
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+    </a>
+</div>

@@ -1,0 +1,320 @@
+@model Preset
+@{
+    var album = Model.Album;
+    var isAlbumTone = Model.Source == PresetSource.AlbumTone;
+    var backController = isAlbumTone ? "AlbumTones" : "Library";
+    var backLabel = isAlbumTone ? "Todos os tons de álbum" : "A minha biblioteca";
+    var favoriteLabel = Model.IsFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos";
+    var orderedEffects = Model.Effects.OrderBy(item => item.Position).ToList();
+    string EffectIcon(EffectType type) => type switch
+    {
+        EffectType.EQ or EffectType.Compressor => "#rig-sliders",
+        EffectType.NoiseGate or EffectType.Modulation or EffectType.Chorus or EffectType.Flanger or EffectType.Phaser => "#rig-wave",
+        EffectType.Delay or EffectType.Reverb => "#rig-echo",
+        _ => "#rig-dial"
+    };
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var artworkAlt = string.IsNullOrWhiteSpace(Model.DisplayAlbumTitle)
+        ? $"Ilustração original do preset {Model.Name}, de {Model.DisplayArtist}"
+        : $"Ilustração original do álbum {Model.DisplayAlbumTitle}, de {Model.DisplayArtist}";
+    var stages = SignalStage.From(Model);
+    var eqSettings = new (string Label, int Value)[]
+    {
+        ("Ganho", Model.Gain),
+        ("Graves", Model.Bass),
+        ("Médios", Model.Mid),
+        ("Agudos", Model.Treble),
+        ("Presença", Model.Presence),
+        ("Volume", Model.Volume)
+    };
+}
+
+<article class="preset-sheet">
+<partial name="_RigSymbols" />
+<a class="back-link" asp-controller="@backController" asp-action="Index">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+    @backLabel
+</a>
+
+<header class="tone-hero">
+    <div class="tone-hero__art">
+        <img src="@Model.ArtworkUrl"
+             alt="@artworkAlt"
+             width="800" height="800" />
+    </div>
+
+    <div class="tone-hero__body">
+        <p class="eyebrow">
+            @Model.Source.ToDisplayName()
+            <span class="eyebrow__sep">/</span>
+            @Model.Category.ToDisplayName()
+        </p>
+        <h1>@Model.Name</h1>
+        <p class="tone-hero__byline">
+            @Model.DisplayArtist
+            @if (!string.IsNullOrWhiteSpace(Model.SongReference))
+            {
+                <span class="dot">·</span> <span>@Model.SongReference</span>
+            }
+        </p>
+        @if (!string.IsNullOrWhiteSpace(Model.DisplayAlbumTitle) || album is not null)
+        {
+            <p class="tone-hero__album">
+                @Model.DisplayAlbumTitle
+                @if (album is not null)
+                {
+                    <span class="dot">·</span> <span>@album.ReleaseYear</span>
+                }
+            </p>
+        }
+
+
+        <div class="detail-actions">
+            <form method="post" asp-controller="Favorites" asp-action="Toggle">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button class="btn btn--favorite @(Model.IsFavorite ? "is-active" : null)"
+                        type="submit"
+                        aria-pressed="@Model.IsFavorite.ToString().ToLowerInvariant()">
+                    <svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
+                    @favoriteLabel
+                </button>
+            </form>
+
+            @if (isAlbumTone)
+            {
+                <form method="post" asp-controller="Library" asp-action="SaveFromAlbum" asp-route-id="@Model.Id">
+                    <button class="btn btn--primary" type="submit">
+                        Guardar na minha biblioteca
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn--primary" asp-controller="Library" asp-action="Edit" asp-route-id="@Model.Id">
+                    <svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg>
+                    Editar preset
+                </a>
+                <a class="btn btn--ghost" asp-controller="Library" asp-action="Duplicate" asp-route-id="@Model.Id">Duplicar preset</a>
+                <a class="btn btn--danger-ghost" asp-controller="Library" asp-action="Delete" asp-route-id="@Model.Id">
+                    <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+                    Eliminar
+                </a>
+            }
+        </div>
+
+
+    </div>
+</header>
+
+<section id="explorar-cadeia" class="panel chain-panel" aria-labelledby="chain-title">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Encaminhamento</p>
+            <h2 id="chain-title">Cadeia de sinal</h2>
+            <p class="routing-hint">Segue o percurso da guitarra até à coluna. Seleciona uma etapa para descobrires a sua função.</p>
+        </div>
+        <span class="section-head__meta mono">@stages.Count etapas</span>
+    </div>
+
+    <div class="chain-wrap" role="region" tabindex="0" aria-label="Percurso do sinal">
+        <ol class="chain" aria-label="Cadeia de sinal da guitarra até à coluna">
+            @for (var i = 0; i < stages.Count; i++)
+            {
+                var stage = stages[i];
+                var symbol = stage.PedalType is { } type ? EffectIcon(type) : stage.Role switch
+                {
+                    "input" => "#rig-guitar", "amp" => "#rig-amp", _ => "#rig-cab"
+                };
+                <li class="chain-node chain-node--@stage.Role @(stage.IsEnabled ? null : "chain-node--disabled")">
+                    <span class="chain-node__step mono">@stage.Label</span>
+                    <svg class="icon rig-icon" aria-hidden="true"><use href="@symbol" /></svg>
+                    <span class="chain-node__name">@stage.Name</span>
+                    <span class="chain-node__type">@stage.Kind</span>
+                    @if (stage.PedalType is not null)
+                    {
+                        <span class="chain-node__params">@stage.Settings.Count @(stage.Settings.Count == 1 ? "parâmetro" : "parâmetros")</span>
+                    }
+                    @if (!stage.IsEnabled)
+                    {
+                        <span class="bypass-label">Desativado</span>
+                    }
+                    <button class="stage-hit" type="button" data-stage="@i" aria-label="Explorar etapa @(i + 1) · @stage.Name" aria-controls="stage-reader" hidden></button>
+                </li>
+            }
+        </ol>
+    </div>
+    <div class="stage-tools" hidden>
+        <button type="button" class="btn btn--ghost" id="stage-open" aria-controls="stage-reader" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#rig-wave" /></svg>Explorar etapa a etapa
+        </button>
+    </div>
+    <div id="stage-reader" hidden>
+        <header class="stage-reader-head"><h3 tabindex="-1">Explorador da cadeia de sinal</h3>
+            <button type="button" class="icon-btn" id="stage-close" aria-label="Fechar explorador"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+        </header>
+        <fieldset class="reader-mode">
+            <legend class="sr-only">Nível de detalhe</legend>
+            <label><input type="radio" name="reader-mode" value="basic" checked /> Principiante</label>
+            <label><input type="radio" name="reader-mode" value="advanced" /> Avançado</label>
+        </fieldset>
+        <div aria-live="polite">
+            @for (var i = 0; i < stages.Count; i++)
+            {
+                var stage = stages[i];
+                <section class="stage-page" data-stage-page="@i" hidden>
+                    <div>
+                        <p class="stage-progress">Etapa @(i + 1) de @stages.Count · @stage.Label</p>
+                        <h4>@stage.Name</h4><p>@stage.Explanation</p>
+                        @if (!stage.IsEnabled)
+                        {
+                            <p class="bypass-label">Neste preset, o efeito está desativado. O sinal segue para a etapa seguinte sem este processamento.</p>
+                        }
+                    </div>
+                    <div class="stage-facts"><h5>Configuração do preset</h5>
+                        @if (stage.Settings.Count == 0)
+                        { <p>Sem parâmetros guardados para este efeito.</p> }
+                        else
+                        {
+                            <dl>@foreach (var setting in stage.Settings)
+                            { <div><dt>@setting.Key</dt><dd>@setting.Value</dd></div> }</dl>
+                        }
+                    </div>
+                </section>
+            }
+        </div>
+        <div class="stage-navigation"><button type="button" class="btn btn--ghost" id="stage-prev">← Anterior</button>
+            <button type="button" class="btn btn--ghost" id="stage-next">Seguinte →</button></div>
+    </div>
+</section>
+
+<div class="detail-columns">
+    <section class="panel" aria-labelledby="amp-title">
+        <div class="section-head section-head--compact">
+            <div>
+                <p class="rack-label"><svg class="icon rig-icon" aria-hidden="true"><use href="#rig-sliders" /></svg> Controlos de Som</p>
+                <h2 id="amp-title">Amplificador e equalização</h2>
+            </div>
+        </div>
+
+        <dl class="amp-meta">
+            <div>
+                <dt>Amplificador</dt>
+                <dd>@Model.Amplifier</dd>
+            </div>
+            <div>
+                <dt>Coluna</dt>
+                <dd>@Model.Cabinet</dd>
+            </div>
+        </dl>
+
+        <div class="eq">
+            @foreach (var setting in eqSettings)
+            {
+                <div class="eq-row">
+                    <span class="eq-row__label">@setting.Label</span>
+                    <span class="eq-row__track" aria-hidden="true">
+                        <span class="eq-row__fill" style="width:@(setting.Value * 10)%"></span>
+                    </span>
+                    <span class="eq-row__value mono">@setting.Value</span>
+                </div>
+            }
+        </div>
+
+        <p class="panel__footnote">
+            Valores relativos de 0 a 10. Não correspondem a valores literais do equipamento.
+        </p>
+    </section>
+
+    <section class="panel" aria-labelledby="effects-title">
+        <div class="section-head section-head--compact">
+            <div>
+                <p class="rack-label"><svg class="icon rig-icon" aria-hidden="true"><use href="#rig-wave" /></svg> Ajustes dos Efeitos</p>
+                <h2 id="effects-title">Parâmetros</h2>
+            </div>
+            <span class="section-head__meta mono">
+                @orderedEffects.Count @(orderedEffects.Count == 1 ? "efeito" : "efeitos")
+            </span>
+        </div>
+
+        <div class="effect-list">
+            @if (orderedEffects.Count == 0)
+            {
+                <p class="panel__text">Este preset usa apenas a guitarra e o amplificador, sem pedais.</p>
+            }
+            @foreach (var presetEffect in orderedEffects)
+            {
+                <article class="effect @(presetEffect.IsEnabled ? null : "effect--disabled")">
+                    <header class="effect__head">
+                        <svg class="icon rig-icon" aria-hidden="true"><use href="@EffectIcon(presetEffect.Effect.Type)" /></svg>
+                        <span class="effect__index mono">@presetEffect.Position.ToString("D2")</span>
+                        <h3>@presetEffect.Effect.Name</h3>
+                        <span class="chip chip--ghost">
+                            @presetEffect.Effect.Type.ToDisplayName()
+                        </span>
+                        <span class="effect-state">@(presetEffect.IsEnabled ? "Ativo" : "Desativado")</span>
+                    </header>
+
+                    @if (presetEffect.Parameters.Count > 0)
+                    {
+                        <dl class="effect__params">
+                            @foreach (var parameter in presetEffect.Parameters)
+                            {
+                                <div>
+                                    <dt>@parameter.Key</dt>
+                                    <dd class="mono">@parameter.Value</dd>
+                                </div>
+                            }
+                        </dl>
+                    }
+                </article>
+            }
+        </div>
+    </section>
+</div>
+
+<section class="panel panel--notes preset-information" aria-labelledby="extra-title">
+    <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#rig-sheet" /></svg>Detalhes do Preset</p>
+    <h2 id="extra-title">Parâmetros adicionais</h2>
+    <p class="panel__text">@Model.Description</p>
+    @if (!string.IsNullOrWhiteSpace(Model.AdditionalParameters))
+    {
+        <p class="panel__text">@Model.AdditionalParameters</p>
+    }
+    <dl class="setup-data">
+        <div><dt>Guitarra</dt><dd>@Model.Guitar</dd></div>
+        <div><dt>Afinação</dt><dd>@Model.Tuning</dd></div>
+    </dl>
+</section>
+
+<footer class="panel studio-notes">
+    @if (!string.IsNullOrWhiteSpace(Model.Notes))
+    {
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg>Notas de Estúdio</p>
+        <h2>Como tocar</h2>
+        <p class="panel__text">@Model.Notes</p>
+    }
+    <p class="preset-dates">
+        <svg class="icon" aria-hidden="true"><use href="#rig-calendar" /></svg>
+        <span>Criado a @Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</span>
+        <span>· Atualizado a @Model.UpdatedAt.ToLocalTime().ToString("dd/MM/yyyy")</span>
+    </p>
+</footer>
+
+@if (isAlbumTone)
+{
+    <p class="disclaimer">
+        Aproximação independente criada por fãs, inspirada em @Model.DisplayArtist.
+        Não é um preset oficial, nem uma reprodução garantida das configurações originais.
+        O ToneVault não tem qualquer afiliação com os artistas, editoras ou fabricantes mencionados.
+    </p>
+}
+else
+{
+    <p class="disclaimer">
+        Preset pessoal guardado na biblioteca local do ToneVault.
+    </p>
+}
+
+</article>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+  <title id="title">Paranoid — ilustração original ToneVault</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="76%">
+      <stop offset="0" stop-color="#17301f"/>
+      <stop offset=".48" stop-color="#09120d"/>
+      <stop offset="1" stop-color="#030504"/>
+    </radialGradient>
+    <radialGradient id="burst" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c9e26c" stop-opacity=".58"/>
+      <stop offset=".45" stop-color="#6f9c3e" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#6f9c3e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9e26c" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#c9e26c" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="400" rx="360" ry="360" fill="url(#burst)"/>
+  <g stroke="url(#ray)" stroke-width="2" transform="translate(400 400)">
+    <path d="M0 0-330-46M0 0-294-141M0 0-210-238M0 0-86-308M0 0 86-308M0 0 210-238M0 0 294-141M0 0 330-46M0 0 330 46M0 0 294 141M0 0 210 238M0 0 86 308M0 0-86 308M0 0-210 238M0 0-294 141M0 0-330 46"/>
+  </g>
+  <circle cx="400" cy="400" r="118" fill="#07100b" stroke="#c9e26c" stroke-opacity=".4" stroke-width="1.5"/>
+  <circle cx="400" cy="400" r="76" fill="none" stroke="#c9e26c" stroke-opacity=".22" stroke-dasharray="2 8"/>
+  <circle cx="400" cy="400" r="34" fill="#c9e26c" opacity=".16"/>
+  <g fill="#c9e26c" opacity=".5">
+    <circle cx="172" cy="188" r="1.5"/>
+    <circle cx="646" cy="238" r="1.2"/>
+    <circle cx="572" cy="620" r="1.6"/>
+    <circle cx="218" cy="606" r="1.2"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".26"/>
+</svg>

@@ -1,0 +1,103 @@
+@model IReadOnlyList<Preset>
+@{
+    var tones = Model.Select(p => new
+    {
+        p.Id, p.Name, artist = p.DisplayArtist, album = p.DisplayAlbumTitle,
+        song = p.SongReference, category = p.CategoryClass, categoryLabel = p.Category.ToDisplayName(),
+        source = p.Source.ToDisplayName(), p.IsFavorite, p.IsFeatured, p.ArtworkUrl, p.Description, p.Gain, p.Amplifier,
+        effects = p.Effects.OrderBy(e => e.Position).Select(e => new { e.Effect.Name, e.IsEnabled }),
+        url = Url.Action("Details", p.Source == PresetSource.AlbumTone ? "AlbumTones" : "Library", new { id = p.Id })
+    }).ToList();
+}
+<header class="universe-header">
+    <div><h1>Tone <span>Universe</span></h1>
+        <p>Cada estrela é um preset. Escolhe uma para descobrires o equipamento e os tons relacionados.</p>
+    </div>
+    <div class="view-switch" aria-label="Vista dos presets" hidden>
+        <button type="button" data-mode="map" aria-pressed="true">Constelações</button>
+        <button type="button" data-mode="list" aria-pressed="false">Lista</button>
+    </div>
+</header>
+@if (Model.Count == 0)
+{
+    <section class="empty-state"><h2>O universo ainda está vazio.</h2>
+        <a class="btn btn--primary" asp-controller="Library" asp-action="Create">Criar o primeiro preset</a>
+    </section>
+}
+else
+{
+    <section id="atlas" hidden>
+        <form id="atlas-filters" role="search" aria-label="Pesquisar e filtrar o universo">
+            <label class="atlas-search"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                <span class="sr-only">Nome, artista, álbum ou música</span><input type="search" name="q" placeholder="Nome, artista, álbum ou música" /></label>
+            <label>Categoria<select name="category"><option value="">Todas</option>
+                @foreach (var c in Model.Select(p => p.Category).Distinct().OrderBy(c => c))
+                { <option value="@c.ToString().ToLowerInvariant()">@c.ToDisplayName()</option> }
+            </select></label>
+            <label>Artista<select name="artist"><option value="">Todos</option>
+                @foreach (var a in tones.Select(p => p.artist).Distinct().OrderBy(x => x))
+                { <option>@a</option> }
+            </select></label>
+            <label>Álbum<select name="album"><option value="">Todos</option>
+                @foreach (var a in tones.Select(p => p.album).Where(x => x.Length > 0).Distinct().OrderBy(x => x))
+                { <option>@a</option> }
+            </select></label>
+            <label>Origem<select name="source"><option value="">Todas</option>
+                <option>Tom de álbum</option><option>Preset pessoal</option>
+            </select></label>
+            <label class="star-filter"><input name="favorites" type="checkbox" value="1" /> Favoritos</label>
+        </form>
+        <div class="atlas-layout">
+            <section class="atlas-card" aria-label="Explorador de presets">
+                <header class="atlas-bar"><h2 id="atlas-heading">Mapa de tons</h2>
+                    <span id="atlas-count" role="status"></span>
+                    <a href="#atlas-inspector" id="jump-selection">Ver seleção ↓</a></header>
+                <div id="sky">
+                    <svg id="star-map" tabindex="0" aria-describedby="map-help" viewBox="0 0 900 560" role="group" aria-label="Constelações de presets">
+                        <defs>
+                            <pattern id="sky-grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 6V0h6" fill="none" stroke="#bbc5d3" opacity=".13"/></pattern>
+                        </defs>
+                        <g id="sky-camera">
+                            <g id="sky-dust" aria-hidden="true"></g>
+                            <g id="sky-regions" aria-hidden="true"></g><g id="sky-edges" aria-hidden="true"></g><g id="sky-stars"></g>
+                        </g>
+                    </svg>
+                    <div class="camera-tools">
+                        <button type="button" data-zoom="in" aria-label="Aproximar" title="Aproximar">+</button>
+                        <button type="button" data-zoom="out" aria-label="Afastar" title="Afastar">−</button>
+                        <button type="button" data-zoom="reset">Recentrar</button>
+                    </div>
+                    <div id="star-tip" role="tooltip" hidden></div>
+                </div>
+                <div id="atlas-list" hidden></div>
+                <div id="atlas-empty" class="empty-state" hidden><h3>Nenhum preset corresponde aos filtros.</h3>
+                    <button type="button" class="btn btn--ghost" id="atlas-clear">Limpar filtros</button>
+                </div>
+                <div class="atlas-legend" aria-label="Cores das categorias">
+                    @foreach (var c in Model.Select(p => p.Category).Distinct().OrderBy(c => c))
+                    { <span class="tone-color" data-color="@c.ToString().ToLowerInvariant()"><i></i>@c.ToDisplayName()</span> }
+                </div>
+            </section>
+            <aside id="atlas-inspector" aria-label="Preset selecionado" hidden>
+                <div class="inspector-cover"><img id="chosen-art" alt="" /><span id="chosen-category"></span></div>
+                <div class="inspector-copy">
+                    <p id="chosen-source"></p><h2 id="chosen-name"></h2><p id="chosen-artist"></p>
+                    <dl id="chosen-specs"></dl><p id="chosen-desc"></p>
+                    <a class="btn btn--primary" id="chosen-chain">Explorar cadeia de sinal <span aria-hidden="true">→</span></a>
+                    <a id="chosen-details" class="btn btn--ghost">Abrir detalhes</a>
+                    <form method="post" asp-controller="Favorites" asp-action="Toggle">
+                        <input type="hidden" name="id" /><input type="hidden" name="returnUrl" />
+                        <button class="btn btn--favorite" type="submit" id="chosen-favorite"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg><span></span></button>
+                    </form>
+                    <section class="connections"><h3>Ligações no mapa</h3><ul id="chosen-related"></ul></section>
+                </div>
+            </aside>
+        </div>
+        <p class="atlas-help" id="map-help">Arrasta o mapa ou usa as teclas de seta para o moveres. Usa a roda ou os botões para ajustar o zoom. As linhas ligam configurações com categoria, amplificador ou pedais ativos em comum. A relação é inferida a partir dos dados do preset.</p>
+    </section>
+    <noscript><ul>@foreach (var p in tones) { <li><a href="@p.url">@p.Name · @p.artist</a></li> }</ul></noscript>
+    <script type="application/json" id="atlas-data">@Json.Serialize(tones)</script>
+}
+@section Scripts {
+    <script src="~/js/universe.js" asp-append-version="true" defer></script>
+}

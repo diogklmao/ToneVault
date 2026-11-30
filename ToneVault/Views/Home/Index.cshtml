@@ -1,0 +1,133 @@
+@model DashboardViewModel
+@{
+    var highlights = new List<Preset>();
+    if (Model.FeaturedPreset is { } first)
+    {
+        highlights.Add(first);
+        highlights.AddRange(Model.MoreTones.Take(1));
+    }
+}
+
+<header class="studio-heading">
+    <div>
+        <h1>Bem-vindo ao <span>ToneVault</span></h1>
+        <p>Descobre, cria e organiza os teus tons de guitarra.</p>
+    </div>
+    @if (highlights.Count > 1)
+    {
+        <div class="highlight-controls" aria-label="Escolher destaque" hidden>
+            @for (var i = 0; i < highlights.Count; i++)
+            {
+                <button class="slide-dot" type="button" data-slide="@i" aria-label="Mostrar @highlights[i].Name" aria-pressed="@(i == 0 ? "true" : "false")"></button>
+            }
+            <button class="slide-arrow" type="button" data-slide-step="-1" aria-label="Destaque anterior"><svg class="icon"><use href="#i-chevron-right" /></svg></button>
+            <button class="slide-arrow" type="button" data-slide-step="1" aria-label="Destaque seguinte"><svg class="icon"><use href="#i-chevron-right" /></svg></button>
+        </div>
+    }
+</header>
+
+@if (highlights.Count > 0)
+{
+    <div aria-live="polite">
+        @for (var index = 0; index < highlights.Count; index++)
+        {
+            var preset = highlights[index];
+            var sentenceEnd = preset.Description.IndexOf(". ", StringComparison.Ordinal);
+            var summary = sentenceEnd >= 0 ? preset.Description[..(sentenceEnd + 1)] : preset.Description;
+            <section class="feature" data-highlight hidden="@(index != 0)" aria-labelledby="featured-title-@index">
+                <div class="feature__body">
+                    <p class="feature-kicker"><span aria-hidden="true">★</span> Tom em destaque</p>
+                    <div class="feature__top">
+                        <span class="chip chip--@preset.CategoryClass">@preset.Category.ToDisplayName()</span>
+                        <span>@preset.DisplayArtist</span>
+                        @if (preset.Album is { } album)
+                        {
+                            <span aria-hidden="true">·</span><span>@album.ReleaseYear</span>
+                        }
+                    </div>
+                    <h2 class="feature__title" id="featured-title-@index">@preset.Name</h2>
+                    <p class="feature__desc">@summary</p>
+                    <a class="btn btn--primary" asp-controller="AlbumTones" asp-action="Details" asp-route-id="@preset.Id">
+                        <span aria-hidden="true">▸</span> Ver preset <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                    </a>
+                </div>
+                <div class="feature__art">
+                    <div class="record-sleeve"><img src="@preset.ArtworkUrl" alt="Ilustração do álbum @preset.DisplayAlbumTitle" width="640" height="640" /></div>
+                </div>
+            </section>
+        }
+    </div>
+}
+else
+{
+    <section class="empty-state"><h2>Ainda não há tons de álbum.</h2></section>
+}
+
+@if (Model.MoreTones.Count > 0)
+{
+    <section class="section" aria-labelledby="more-tones-title">
+        <div class="section-head">
+            <div>
+                
+                <h2 id="more-tones-title">Explorar tons de álbum</h2>
+            </div>
+            <a class="text-link" asp-controller="AlbumTones" asp-action="Index">
+                Ver catálogo
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+        </div>
+
+        <div class="tone-grid dashboard-cards">
+            @foreach (var preset in Model.MoreTones)
+            {
+                <partial name="_PresetCard" model="preset" />
+            }
+        </div>
+    </section>
+}
+
+@if (Model.RecentPresets.Count > 0)
+{
+    <section class="section" aria-labelledby="recent-title">
+        <div class="section-head"><h2 id="recent-title">Vistos recentemente</h2></div>
+        <div class="recent-tones">
+            @foreach (var preset in Model.RecentPresets)
+            {
+                <a asp-controller="@(preset.Source == PresetSource.AlbumTone ? "AlbumTones" : "Library")" asp-action="Details" asp-route-id="@preset.Id">
+                    <img src="@preset.ArtworkUrl" alt="" width="52" height="52" loading="lazy" />
+                    <span><strong>@preset.Name</strong><small>@preset.DisplayArtist</small></span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                </a>
+            }
+        </div>
+    </section>
+}
+
+<div class="dashboard-grid">
+    <section class="panel" aria-labelledby="categories-title">
+        <div class="section-head section-head--compact">
+            <div>
+                <p class="eyebrow">Por carácter</p>
+                <h2 id="categories-title">Explorar categorias</h2>
+            </div>
+        </div>
+
+        <div class="category-list">
+            @foreach (var item in Model.Categories)
+            {
+                <a class="category-row" asp-controller="AlbumTones" asp-action="Index" asp-route-category="@item.Category">
+                    <span class="category-row__name">@item.Category.ToDisplayName()</span>
+                    <span class="category-row__count mono">@item.Count.ToString("D2")</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                </a>
+            }
+        </div>
+    </section>
+
+    <section class="panel collection-summary" aria-labelledby="collection-title">
+        <h2 id="collection-title">O teu estúdio</h2>
+        <a class="category-row" asp-controller="Library" asp-action="Index">Presets pessoais <strong>@Model.UserPresetCount</strong></a>
+        <a class="category-row" asp-controller="Favorites" asp-action="Index">Favoritos <strong>@Model.FavoriteCount</strong></a>
+        <p class="panel__footnote">@Model.AlbumCount álbuns · @Model.EffectCount efeitos no estúdio</p>
+    </section>
+</div>

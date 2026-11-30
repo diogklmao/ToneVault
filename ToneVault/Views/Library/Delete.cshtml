@@ -1,0 +1,47 @@
+@model Preset
+
+<a class="back-link" asp-action="Details" asp-route-id="@Model.Id">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+    Voltar ao preset
+</a>
+
+<div class="danger-page">
+    <p class="eyebrow">Zona de risco</p>
+    <h1>Eliminar «@Model.Name»?</h1>
+    <p class="danger-page__lede">
+        Esta ação remove permanentemente o preset e todos os efeitos da sua cadeia de sinal.
+        Não pode ser desfeita.
+    </p>
+
+    <div class="delete-summary panel">
+        <img src="@Model.ArtworkUrl"
+             alt="Ilustração do preset @Model.Name"
+             width="128" height="128" />
+        <div>
+            <p class="eyebrow">Preset pessoal</p>
+            <h2>@Model.Name</h2>
+            <p class="delete-summary__meta">
+                @Model.DisplayArtist
+                @if (!string.IsNullOrWhiteSpace(Model.DisplayAlbumTitle))
+                {
+                    <span class="dot">·</span> <span>@Model.DisplayAlbumTitle</span>
+                }
+            </p>
+            <p class="delete-summary__meta">
+                @Model.Category.ToDisplayName()
+                <span class="dot">·</span>
+                @Model.Effects.Count @(Model.Effects.Count == 1 ? "efeito" : "efeitos")
+                <span class="dot">·</span>
+                @Model.Amplifier
+            </p>
+        </div>
+    </div>
+
+    <form class="danger-page__actions" method="post" asp-action="DeleteConfirmed" asp-route-id="@Model.Id">
+        <button class="btn btn--danger" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+            Eliminar definitivamente
+        </button>
+        <a class="btn btn--ghost" asp-action="Details" asp-route-id="@Model.Id">Cancelar</a>
+    </form>
+</div>
