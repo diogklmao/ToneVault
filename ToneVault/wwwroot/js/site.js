@@ -275,7 +275,10 @@ document.querySelectorAll(".fader").forEach((input) => {
     const output = input.parentElement.querySelector("output");
     const refresh = () => {
         output.value = input.value;
-        input.style.setProperty("--level", (100 * input.valueAsNumber / Number(input.max)) + "%");
+        const position = input.valueAsNumber / Number(input.max);
+        input.parentElement.style.setProperty("--level", (100 * position) + "%");
+        input.parentElement.style.setProperty("--dial-angle", (-135 + position * 270) + "deg");
+        input.parentElement.classList.add("dial-ready");
     };
     input.addEventListener("input", refresh);
     refresh();

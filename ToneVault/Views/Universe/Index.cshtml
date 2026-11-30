@@ -30,22 +30,27 @@ else
         <form id="atlas-filters" role="search" aria-label="Pesquisar e filtrar o universo">
             <label class="atlas-search"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
                 <span class="sr-only">Nome, artista, álbum ou música</span><input type="search" name="q" placeholder="Nome, artista, álbum ou música" /></label>
-            <label>Categoria<select name="category"><option value="">Todas</option>
-                @foreach (var c in Model.Select(p => p.Category).Distinct().OrderBy(c => c))
-                { <option value="@c.ToString().ToLowerInvariant()">@c.ToDisplayName()</option> }
-            </select></label>
-            <label>Artista<select name="artist"><option value="">Todos</option>
-                @foreach (var a in tones.Select(p => p.artist).Distinct().OrderBy(x => x))
-                { <option>@a</option> }
-            </select></label>
-            <label>Álbum<select name="album"><option value="">Todos</option>
-                @foreach (var a in tones.Select(p => p.album).Where(x => x.Length > 0).Distinct().OrderBy(x => x))
-                { <option>@a</option> }
-            </select></label>
-            <label>Origem<select name="source"><option value="">Todas</option>
-                <option>Tom de álbum</option><option>Preset pessoal</option>
-            </select></label>
-            <label class="star-filter"><input name="favorites" type="checkbox" value="1" /> Favoritos</label>
+            <details id="atlas-options" open>
+                <summary>Filtros <span id="atlas-filter-count"></span></summary>
+                <div class="atlas-filter-fields">
+                    <label>Categoria<select name="category"><option value="">Todas</option>
+                        @foreach (var c in Model.Select(p => p.Category).Distinct().OrderBy(c => c))
+                        { <option value="@c.ToString().ToLowerInvariant()">@c.ToDisplayName()</option> }
+                    </select></label>
+                    <label>Artista<select name="artist"><option value="">Todos</option>
+                        @foreach (var a in tones.Select(p => p.artist).Distinct().OrderBy(x => x))
+                        { <option>@a</option> }
+                    </select></label>
+                    <label>Álbum<select name="album"><option value="">Todos</option>
+                        @foreach (var a in tones.Select(p => p.album).Where(x => x.Length > 0).Distinct().OrderBy(x => x))
+                        { <option>@a</option> }
+                    </select></label>
+                    <label>Origem<select name="source"><option value="">Todas</option>
+                        <option>Tom de álbum</option><option>Preset pessoal</option>
+                    </select></label>
+                    <label class="star-filter"><input name="favorites" type="checkbox" value="1" /> Favoritos</label>
+                </div>
+            </details>
         </form>
         <div class="atlas-layout">
             <section class="atlas-card" aria-label="Explorador de presets">

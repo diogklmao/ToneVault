@@ -179,6 +179,10 @@
         if (field.type === "checkbox") field.checked = query.get(field.name) === "1";
         else field.value = query.get(field.name) || "";
     }
+    const compactFilters = window.matchMedia("(max-width: 700px)");
+    function sizeFilters() { $("atlas-options").open = !compactFilters.matches; }
+    sizeFilters();
+    compactFilters.addEventListener("change", sizeFilters);
     let mode = query.get("view") === "list" ? "list" : "map";
     let chosen = byId.get(Number(query.get("preset"))) || tones.find(p=>p.isFeatured) || tones[0];
     let visible = new Set();
@@ -196,8 +200,14 @@
         hidePreview();
         const panel = $("atlas-inspector");
         panel.hidden = !p;
+        const neighbors = new Set(p?.links.map(edge => edge.a === p ? edge.b.id : edge.a.id));
+        if (p) {
+            panel.dataset.color = p.category;
+            $("sky-edges").dataset.color = p.category;
+        }
         for (const [id,star] of starElements) {
             const active = id === p?.id;
+            star.classList.toggle("is-distant", Boolean(p) && !active && !neighbors.has(id));
             star.setAttribute("aria-pressed", String(active));
             listButtons.get(id).setAttribute("aria-pressed",String(active));
         }
@@ -238,6 +248,8 @@
     }
     function render(locate=false) {
         const f = form.elements;
+        const count = [f.category.value, f.artist.value, f.album.value, f.source.value, f.favorites.checked].filter(Boolean).length;
+        $("atlas-filter-count").textContent = count ? String(count) : "";
         const q = normalize(f.q.value);
         const matches = tones.filter(p=>(!q || p.searchText.includes(q)) && (!f.category.value || p.category===f.category.value)
             && (!f.artist.value || p.artist===f.artist.value) && (!f.album.value || p.album===f.album.value)

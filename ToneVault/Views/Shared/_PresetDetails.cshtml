@@ -6,17 +6,57 @@
     var backLabel = isAlbumTone ? "Todos os tons de álbum" : "A minha biblioteca";
     var favoriteLabel = Model.IsFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos";
     var orderedEffects = Model.Effects.OrderBy(item => item.Position).ToList();
-    string EffectIcon(EffectType type) => type switch
-    {
-        EffectType.EQ or EffectType.Compressor => "#rig-sliders",
-        EffectType.NoiseGate or EffectType.Modulation or EffectType.Chorus or EffectType.Flanger or EffectType.Phaser => "#rig-wave",
-        EffectType.Delay or EffectType.Reverb => "#rig-echo",
-        _ => "#rig-dial"
-    };
     var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
     var artworkAlt = string.IsNullOrWhiteSpace(Model.DisplayAlbumTitle)
         ? $"Ilustração original do preset {Model.Name}, de {Model.DisplayArtist}"
         : $"Ilustração original do álbum {Model.DisplayAlbumTitle}, de {Model.DisplayArtist}";
+    string GearArtwork(SignalStage stage)
+    {
+        var name = stage.Name.Trim().ToLowerInvariant();
+        if (stage.Role == "input")
+        {
+            var guitar = stage.Kind.ToLowerInvariant();
+            if (guitar.Contains("esp/") || guitar.StartsWith("esp ")) return "guitar-esp";
+            if (guitar.Contains("les paul")) return "guitar-singlecut";
+            if (guitar.Contains("gibson sg")) return "guitar-sg";
+            return "guitar";
+        }
+        if (stage.Role == "amp")
+            return name.Contains("mesa") && (name.Contains("mark iic+") || name.Contains("mark iiic+")) ? "mesa-mark" : "amp";
+        if (stage.Role == "output")
+        {
+            if (name.Contains("g12-65") && name.Contains("4x12")) return "celestion-g12-65";
+            return name.Contains("2x12") ? "cab-2" : "cab-4";
+        }
+
+        if (name == "isp decimator") return "isp-decimator";
+        if (name == "ibanez ts9 tube screamer") return "ibanez-ts9";
+        if (name == "boss ge-7 equalizer") return "boss-ge7";
+        return stage.PedalType switch
+        {
+            EffectType.EQ => "equalizer",
+            EffectType.Delay or EffectType.Reverb => "echo",
+            EffectType.Chorus or EffectType.Modulation or EffectType.Phaser or EffectType.Flanger => "modulation",
+            EffectType.Wah => "treadle",
+            EffectType.Overdrive or EffectType.Fuzz or EffectType.Distortion => "drive",
+            _ => "dynamics"
+        };
+    }
+    // Effect parameters can also contain timings, descriptions or other free-form values.
+    (string? Kind, string? Level) ParameterDisplay(EffectType type, string value)
+    {
+        var raw = value.Trim();
+        bool isBand = type == EffectType.EQ && raw.EndsWith("dB", StringComparison.OrdinalIgnoreCase);
+        var number = (isBand ? raw[..^2] : raw).Trim().Replace(',', '.').Replace('−', '-');
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        var styles = System.Globalization.NumberStyles.AllowLeadingSign | System.Globalization.NumberStyles.AllowDecimalPoint;
+        if (!decimal.TryParse(number, styles, culture, out var numeric)) return default;
+        if (isBand && numeric >= -15 && numeric <= 15)
+            return ("band", ((numeric + 15) / 30 * 100).ToString("0.##", culture));
+        if (!isBand && numeric >= 0 && numeric <= 10)
+            return (type == EffectType.NoiseGate ? "meter" : "dial", (numeric * 10).ToString(culture));
+        return default;
+    }
     var stages = SignalStage.From(Model);
     var eqSettings = new (string Label, int Value)[]
     {
@@ -36,7 +76,7 @@
     @backLabel
 </a>
 
-<header class="tone-hero">
+<header class="tone-hero" data-sleeve="@System.IO.Path.GetFileNameWithoutExtension(Model.ArtworkUrl)">
     <div class="tone-hero__art">
         <img src="@Model.ArtworkUrl"
              alt="@artworkAlt"
@@ -52,7 +92,7 @@
         <h1>@Model.Name</h1>
         <p class="tone-hero__byline">
             @Model.DisplayArtist
-            @if (!string.IsNullOrWhiteSpace(Model.SongReference))
+            @if (!string.IsNullOrWhiteSpace(Model.SongReference) && !string.Equals(Model.SongReference, Model.Name, StringComparison.OrdinalIgnoreCase))
             {
                 <span class="dot">·</span> <span>@Model.SongReference</span>
             }
@@ -115,7 +155,7 @@
             <h2 id="chain-title">Cadeia de sinal</h2>
             <p class="routing-hint">Segue o percurso da guitarra até à coluna. Seleciona uma etapa para descobrires a sua função.</p>
         </div>
-        <span class="section-head__meta mono">@stages.Count etapas</span>
+        <span class="section-head__meta">@stages.Count etapas</span>
     </div>
 
     <div class="chain-wrap" role="region" tabindex="0" aria-label="Percurso do sinal">
@@ -123,22 +163,19 @@
             @for (var i = 0; i < stages.Count; i++)
             {
                 var stage = stages[i];
-                var symbol = stage.PedalType is { } type ? EffectIcon(type) : stage.Role switch
-                {
-                    "input" => "#rig-guitar", "amp" => "#rig-amp", _ => "#rig-cab"
-                };
+                var artwork = GearArtwork(stage);
                 <li class="chain-node chain-node--@stage.Role @(stage.IsEnabled ? null : "chain-node--disabled")">
-                    <span class="chain-node__step mono">@stage.Label</span>
-                    <svg class="icon rig-icon" aria-hidden="true"><use href="@symbol" /></svg>
-                    <span class="chain-node__name">@stage.Name</span>
+                    <span class="chain-node__step">@stage.Label</span>
+                    <div class="pedal-rail" aria-hidden="true">
+                        <div class="gear-window">
+                            <img class="gear-portrait" src="~/images/rig/@(artwork).webp" asp-append-version="true" alt="" decoding="async" />
+                        </div>
+                    </div>
+                    <strong class="chain-node__name">@stage.Name</strong>
                     <span class="chain-node__type">@stage.Kind</span>
                     @if (stage.PedalType is not null)
                     {
-                        <span class="chain-node__params">@stage.Settings.Count @(stage.Settings.Count == 1 ? "parâmetro" : "parâmetros")</span>
-                    }
-                    @if (!stage.IsEnabled)
-                    {
-                        <span class="bypass-label">Desativado</span>
+                        <span class="chain-node__params">@(stage.IsEnabled ? "Ativo" : "Bypass") · @stage.Settings.Count @(stage.Settings.Count == 1 ? "parâmetro" : "parâmetros")</span>
                     }
                     <button class="stage-hit" type="button" data-stage="@i" aria-label="Explorar etapa @(i + 1) · @stage.Name" aria-controls="stage-reader" hidden></button>
                 </li>
@@ -192,10 +229,7 @@
 <div class="detail-columns">
     <section class="panel" aria-labelledby="amp-title">
         <div class="section-head section-head--compact">
-            <div>
-                <p class="rack-label"><svg class="icon rig-icon" aria-hidden="true"><use href="#rig-sliders" /></svg> Controlos de Som</p>
-                <h2 id="amp-title">Amplificador e equalização</h2>
-            </div>
+            <h2 id="amp-title" class="rack-label"><svg class="icon rig-icon" aria-hidden="true"><use href="#rig-sliders" /></svg>Amplificador e equalização</h2>
         </div>
 
         <dl class="amp-meta">
@@ -209,14 +243,13 @@
             </div>
         </dl>
 
-        <div class="eq">
+        <div class="eq amp-instrument">
+            <img class="amp-portrait" src="~/images/rig/@(GearArtwork(stages[^2])).webp" asp-append-version="true" alt="" />
             @foreach (var setting in eqSettings)
             {
                 <div class="eq-row">
                     <span class="eq-row__label">@setting.Label</span>
-                    <span class="eq-row__track" aria-hidden="true">
-                        <span class="eq-row__fill" style="width:@(setting.Value * 10)%"></span>
-                    </span>
+                    <span class="rack-dial" aria-hidden="true" style="--turn:@(setting.Value * 27 - 135)deg"></span>
                     <span class="eq-row__value mono">@setting.Value</span>
                 </div>
             }
@@ -229,11 +262,8 @@
 
     <section class="panel" aria-labelledby="effects-title">
         <div class="section-head section-head--compact">
-            <div>
-                <p class="rack-label"><svg class="icon rig-icon" aria-hidden="true"><use href="#rig-wave" /></svg> Ajustes dos Efeitos</p>
-                <h2 id="effects-title">Parâmetros</h2>
-            </div>
-            <span class="section-head__meta mono">
+            <h2 id="effects-title" class="rack-label"><svg class="icon rig-icon" aria-hidden="true"><use href="#rig-wave" /></svg>Parâmetros dos efeitos</h2>
+            <span class="section-head__meta">
                 @orderedEffects.Count @(orderedEffects.Count == 1 ? "efeito" : "efeitos")
             </span>
         </div>
@@ -243,11 +273,13 @@
             {
                 <p class="panel__text">Este preset usa apenas a guitarra e o amplificador, sem pedais.</p>
             }
-            @foreach (var presetEffect in orderedEffects)
+            @for (var index = 0; index < orderedEffects.Count; index++)
             {
+                var presetEffect = orderedEffects[index];
+                var pedalArtwork = GearArtwork(stages[index + 1]);
                 <article class="effect @(presetEffect.IsEnabled ? null : "effect--disabled")">
                     <header class="effect__head">
-                        <svg class="icon rig-icon" aria-hidden="true"><use href="@EffectIcon(presetEffect.Effect.Type)" /></svg>
+                        <img class="effect-portrait" src="~/images/rig/@(pedalArtwork).webp" asp-append-version="true" alt="" />
                         <span class="effect__index mono">@presetEffect.Position.ToString("D2")</span>
                         <h3>@presetEffect.Effect.Name</h3>
                         <span class="chip chip--ghost">
@@ -261,9 +293,20 @@
                         <dl class="effect__params">
                             @foreach (var parameter in presetEffect.Parameters)
                             {
-                                <div>
+                                var display = ParameterDisplay(presetEffect.Effect.Type, parameter.Value);
+                                <div class="parameter-readout" data-display="@display.Kind" style="@(display.Level is null ? null : $"--level:{display.Level}%")">
                                     <dt>@parameter.Key</dt>
-                                    <dd class="mono">@parameter.Value</dd>
+                                    <dd class="@(parameter.Value.Any(char.IsDigit) ? "mono" : null)">
+                                        <span>@parameter.Value</span>
+                                        @if (display.Kind == "dial")
+                                        {
+                                            <i class="rack-dial" aria-hidden="true" style="--turn:calc(@display.Level * 2.7deg - 135deg)"></i>
+                                        }
+                                        else if (display.Kind is "meter" or "band")
+                                        {
+                                            <i class="parameter-track" aria-hidden="true"></i>
+                                        }
+                                    </dd>
                                 </div>
                             }
                         </dl>
@@ -285,6 +328,7 @@
     <dl class="setup-data">
         <div><dt>Guitarra</dt><dd>@Model.Guitar</dd></div>
         <div><dt>Afinação</dt><dd>@Model.Tuning</dd></div>
+        <div class="setup-amp"><dt>Amplificador</dt><dd>@Model.Amplifier</dd></div>
     </dl>
 </section>
 
@@ -292,7 +336,7 @@
     @if (!string.IsNullOrWhiteSpace(Model.Notes))
     {
         <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg>Notas de Estúdio</p>
-        <h2>Como tocar</h2>
+        <h2><svg class="icon study-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19h6m-5 3h4M8 15a7 7 0 1 1 8 0c-1 .8-1.5 1.6-1.5 2.5h-5c0-.9-.5-1.7-1.5-2.5Z"/><path d="m10 9 2 2 2-2m-2 2v6"/></svg>Como tocar</h2>
         <p class="panel__text">@Model.Notes</p>
     }
     <p class="preset-dates">

@@ -94,6 +94,12 @@ ToneVault/
 - Validação de formulários, mensagens, estados vazios, confirmação de eliminação e 404 em pt-PT
 - Mapa de presets no Tone Universe e explorador da cadeia de sinal com modos Principiante e Avançado
 
+Em *Master of Puppets*, a cadeia de sinal mostra a guitarra, os três pedais, o amplificador e a coluna. Seleciona uma etapa para consultar a sua função e os parâmetros guardados. Na ficha, os seis controlos do amplificador e os cursores do equalizador mostram os valores do preset. Para os alterar num tom de álbum, escolhe **Guardar na minha biblioteca** e depois **Editar preset**.
+
+![Cadeia de sinal de Master of Puppets, da guitarra à coluna](verificacao-visual/cadeia-desktop.png)
+
+![Ficha de Master of Puppets com o amplificador, os parâmetros dos três pedais e as notas de estudo](verificacao-visual/ficha-equipamento-desktop.png)
+
 ## Limitações conhecidas
 
 - Não existe autenticação: a biblioteca é local e representa um único utilizador.

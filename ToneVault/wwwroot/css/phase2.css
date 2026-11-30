@@ -928,3 +928,47 @@ a.snapshot__note:hover {
     .page > .tone-grid .tone-card__meta { flex-wrap: wrap; gap: 3px 8px; }
     .page > .tone-grid .tone-card__fav { top: 2px; right: 2px; }
 }
+
+/* Amplifier faceplate. The original range inputs handle pointer and keyboard editing. */
+.amp-face {
+    display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:24px 12px 17px;
+    border:1px solid #5b5247; border-radius:10px; background:linear-gradient(175deg,#363431,#242424 50%,#292826);
+    box-shadow:inset 0 1px #716b604d, inset 0 -4px #161616;
+}
+.amp-face .field { display:grid; grid-template-columns:minmax(0,1fr); position:relative; justify-items:center; align-content:start; gap:0; padding:0 clamp(5px,1vw,16px); min-width:0; }
+.amp-face .field:nth-child(2), .amp-face .field:nth-child(5) { border-left:1px solid #625b50; }
+.amp-face label { color:var(--text); font:600 .94rem/1.4 var(--font-body); letter-spacing:0; text-transform:none; }
+.amp-face output { color:var(--accent-bright); font:600 1.25rem/1.5 var(--font-mono); font-variant-numeric:tabular-nums; }
+.amp-dial { display:none; position:relative; width:70px; height:70px; margin:3px 0 0; grid-row:2; }
+.dial-ready .amp-dial { display:block; }
+.amp-dial::before { content:""; position:absolute; inset:0; border-radius:50%; background:repeating-conic-gradient(from 224deg,#d0c8b9 0deg 2deg,transparent 2deg 27deg); mask:conic-gradient(from 222deg,#000 0deg 276deg,transparent 276deg),radial-gradient(transparent 58%,#000 59%); mask-composite:intersect; }
+.amp-dial i { position:absolute; inset:9px; border-radius:50%; border:1px solid #8c8a81;
+    background:radial-gradient(circle at 37% 28%,#656561,#3b3c39 50%,#252523 72%);
+    box-shadow:inset 0 0 0 3px #272825,0 3px 5px #000a; }
+.amp-dial i::after { content:""; position:absolute; inset:3px calc(50% - 1.5px) 50%; border-radius:2px; background:linear-gradient(var(--accent-bright) 59%,transparent 60%); transform-origin:center bottom; transform:rotate(var(--dial-angle)); }
+.amp-face .fader { height:26px; grid-column:1; }
+.amp-face .field:focus-within label { color:var(--accent-bright); }
+.amp-scale { display:flex; width:100%; justify-content:space-between; color:#d0cbc1; font:.72rem/1.3 var(--font-mono); }
+@media (min-width:701px) {
+    .amp-face .dial-ready .fader { position:absolute; top:23px; width:min(100%,76px); height:70px; left:50%; transform:translateX(-50%); opacity:0; cursor:ew-resize; }
+    .amp-face .dial-ready:has(:focus-visible) .amp-dial { outline:2px solid var(--focus-ring); outline-offset:2px; border-radius:50%; }
+    .amp-face .dial-ready .amp-scale { width:65px; grid-row:3; margin-top:-6px; }
+    .amp-face .dial-ready .amp-scale span:nth-child(2) { display:none; }
+}
+@media (max-width:700px) {
+    .amp-face { grid-template-columns:1fr; padding:4px 16px; }
+    .amp-face .field { grid-template-columns:1fr auto; align-items:center; justify-items:start; padding:9px 0; }
+    .amp-face .field + .field { border-top:1px solid #47443f; border-left:0; }
+    .amp-face .amp-dial { display:none; }
+    .amp-face .fader, .amp-face .amp-scale { grid-column:1/-1; }
+    .amp-face .fader { height:44px; }
+    .amp-face .fader::-webkit-slider-thumb { width:22px; height:23px; margin-top:-9px; }
+}
+@media (forced-colors:active) {
+    .amp-face .dial-ready .fader { position:static; transform:none; opacity:1; width:100%; height:44px; appearance:auto; }
+    .amp-face .amp-dial { display:none; }
+}
+
+.page > .tone-grid .tone-card__amp { font:.89rem/1.4 var(--font-body); text-transform:none; letter-spacing:0; color:var(--text-soft); }
+.page > .tone-grid .tone-card__album { font:.82rem/1.45 var(--font-body); text-transform:none; letter-spacing:0; }
+.effect-editor__head strong { font-size:var(--equipment-size); }

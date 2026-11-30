@@ -130,41 +130,53 @@
             <span class="section-head__meta mono">Escala 0–10</span>
         </div>
 
-        <div class="eq-grid">
+        <div class="amp-face">
             <div class="field">
                 <label asp-for="Gain">Ganho</label>
                 <output for="Gain">@Model.Gain</output>
+                <span class="amp-dial" aria-hidden="true"><i></i></span>
                 <input asp-for="Gain" class="fader" type="range" min="0" max="10" step="1" />
+                <span class="amp-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></span>
                 <span asp-validation-for="Gain" class="field__error"></span>
             </div>
             <div class="field">
                 <label asp-for="Bass">Graves</label>
                 <output for="Bass">@Model.Bass</output>
+                <span class="amp-dial" aria-hidden="true"><i></i></span>
                 <input asp-for="Bass" class="fader" type="range" min="0" max="10" step="1" />
+                <span class="amp-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></span>
                 <span asp-validation-for="Bass" class="field__error"></span>
             </div>
             <div class="field">
                 <label asp-for="Mid">Médios</label>
                 <output for="Mid">@Model.Mid</output>
+                <span class="amp-dial" aria-hidden="true"><i></i></span>
                 <input asp-for="Mid" class="fader" type="range" min="0" max="10" step="1" />
+                <span class="amp-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></span>
                 <span asp-validation-for="Mid" class="field__error"></span>
             </div>
             <div class="field">
                 <label asp-for="Treble">Agudos</label>
                 <output for="Treble">@Model.Treble</output>
+                <span class="amp-dial" aria-hidden="true"><i></i></span>
                 <input asp-for="Treble" class="fader" type="range" min="0" max="10" step="1" />
+                <span class="amp-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></span>
                 <span asp-validation-for="Treble" class="field__error"></span>
             </div>
             <div class="field">
                 <label asp-for="Presence">Presença</label>
                 <output for="Presence">@Model.Presence</output>
+                <span class="amp-dial" aria-hidden="true"><i></i></span>
                 <input asp-for="Presence" class="fader" type="range" min="0" max="10" step="1" />
+                <span class="amp-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></span>
                 <span asp-validation-for="Presence" class="field__error"></span>
             </div>
             <div class="field">
                 <label asp-for="Volume">Volume</label>
                 <output for="Volume">@Model.Volume</output>
+                <span class="amp-dial" aria-hidden="true"><i></i></span>
                 <input asp-for="Volume" class="fader" type="range" min="0" max="10" step="1" />
+                <span class="amp-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></span>
                 <span asp-validation-for="Volume" class="field__error"></span>
             </div>
         </div>
